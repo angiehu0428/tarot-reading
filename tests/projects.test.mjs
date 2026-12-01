@@ -126,3 +126,23 @@ test('舊版頁面把沒有 mv、還含那筆占卜的專案整份蓋上雲端 �
   assert.deepEqual(out.readings.map(r => r.id), [11]);
   assert.deepEqual(out.mv, { 10: { t: 2000, in: 0 } });
 });
+
+// ── 專案排序（2026-12-02 拖拉排序）：順序存在 ord／ordT，同步時同一個專案用比較新排的那次 ──
+const po = (id, ord, ordT) => ({ ...proj(id, []), ...(ord != null ? { ord, ordT } : {}) });
+test('本機重新排過（比較新）→ 照本機的順序，不被雲端舊順序蓋掉', () => {
+  const out = mergeProjects([po(1, 2, 200), po(2, 0, 200), po(3, 1, 200)], [po(1, 0, 100), po(2, 1, 100), po(3, 2, 100)]);
+  assert.deepEqual(out.map(p => p.id), [2, 3, 1]);
+});
+test('另一台裝置比較晚排 → 照雲端的', () => {
+  const out = mergeProjects([po(1, 0, 100), po(2, 1, 100)], [po(1, 1, 300), po(2, 0, 300)]);
+  assert.deepEqual(out.map(p => p.id), [2, 1]);
+});
+test('沒排過的（舊資料、別台新建）放最前面，其他照 ord', () => {
+  const out = mergeProjects([po(1, 1, 100), po(2, 0, 100)], [po(9)]);
+  assert.deepEqual(out.map(p => p.id), [9, 2, 1]);
+});
+test('都沒排過：維持原本合併的順序（真的 id 是 Date.now()，不會被物件鍵當成數字排序）', () => {
+  const T = 1764000000000;
+  const out = mergeProjects([po(T + 1), po(T + 2)], [po(T + 3)]);
+  assert.deepEqual(out.map(p => p.id), [T + 3, T + 1, T + 2]);
+});
