@@ -36,6 +36,9 @@ const cases = [
   ['化療還是先吃藥觀察，他會好轉嗎', 'health'],
   ['他的身體狀況和我們的關係', 'health'],
   ['分手後好心痛', 'love'],
+  ['公司生產會順利嗎', 'career'],
+  ['工作報告出來了嗎', 'career'],
+  ['我跟他分手後的 pain', 'love'],
   ['Will her surgery go well?', 'health'],
 ];
 for (const [q, want] of cases) test(`${q} → ${want}`, () => assert.equal(detectTopic(q), want));

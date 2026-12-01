@@ -2216,7 +2216,7 @@ function detectTopic(q){
   // 英文字前後加邊界（her 不會命中 mother）；financ／invest／stud 這類字根只加前邊界
   // work 是多義字：「Will my relationship work?」「work out」不算職場，只有 at work、my／his／her… work 這種寫法才算
   const rules=[
-    ['health',/健康|身體|病|癌|腫瘤|手術|開刀|化療|放療|轉診|獸醫|住院|出院|看診|看醫生|醫生|醫院|醫師|吃藥|用藥|治療|復健|康復|痊癒|檢查|體檢|健檢|報告出來|睡眠|失眠|體力|療養|頭痛|胃痛|腰痛|背痛|牙痛|經痛|疼痛|受傷|骨折|發燒|感冒|過敏|懷孕|備孕|生產|坐月子|流產|減肥|瘦身|體重|\b(?:health|healthy|body|sick|illness|disease|surgery|hospital|doctor|cancer|pregnan\w*|sleep|insomnia|injury|pain|wellness|fitness)\b/i],
+    ['health',/健康|身體|病|癌|腫瘤|手術|開刀|化療|放療|轉診|獸醫|住院|出院|看診|看醫生|醫生|醫院|醫師|吃藥|用藥|治療|復健|康復|痊癒|體檢|健檢|睡眠|失眠|體力|療養|頭痛|胃痛|腰痛|背痛|牙痛|經痛|疼痛|受傷|骨折|發燒|感冒|過敏|懷孕|備孕|坐月子|流產|減肥|瘦身|體重|\b(?:health|healthy|body|sick|illness|disease|surgery|hospital|doctor|cancer|pregnan\w*|sleep|insomnia|injury|wellness|fitness)\b/i],
     ['study',/學業|考試|讀書|學校|論文|證照|升學|成績|\b(?:study|studies|exams?|tests?|school|thesis|degree|grades?|college|class(?:es)?)\b/i],
     ['money',/金錢|錢|財運|財務|投資|股票|收入|買房|負債|薪水|薪資|\b(?:money|financ\w*|invest\w*|stocks?|income|salary|wealth|debts?|cash|wages?|budget)\b/i],
     ['career',/工作|事業|職場|職涯|老闆|同事|面試|轉職|創業|升遷|專案|案子|生意|客戶|合作|公司|企業|上班|離職|辭職|裁員|執行長|董事|主管|員工|團隊|職位|\b(?:career|jobs?|at work|(?:my|his|her|their|your|our|new) work(?!\s+out\b)|workplace|coworkers?|boss|colleagues?|interviews?|business|promotion|projects?|clients?|startup|company|companies|ceo|employers?|employees?|resign\w*|layoffs?)\b/i],
