@@ -27,5 +27,18 @@ const cases = [
   ['Will our relationship work!', 'love'],
   ['Will things work out with him?', 'love'],
   ['Will my team win?', 'general'],
+  // 問健康但沒寫「健康」兩個字（2026-12-01：被判成感情）
+  ['她的病會好嗎', 'health'],
+  ['媽媽下週開刀順利嗎', 'health'],
+  ['我的胃痛什麼時候會好', 'health'],
+  ['這次有機會懷孕嗎', 'health'],
+  ['他住院後恢復得如何', 'health'],
+  ['化療還是先吃藥觀察，他會好轉嗎', 'health'],
+  ['他的身體狀況和我們的關係', 'health'],
+  ['分手後好心痛', 'love'],
+  ['公司生產會順利嗎', 'career'],
+  ['工作報告出來了嗎', 'career'],
+  ['我跟他分手後的 pain', 'love'],
+  ['Will her surgery go well?', 'health'],
 ];
 for (const [q, want] of cases) test(`${q} → ${want}`, () => assert.equal(detectTopic(q), want));
