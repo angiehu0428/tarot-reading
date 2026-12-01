@@ -922,7 +922,8 @@ function saveProjectOrder(ids){
   S.projects.forEach((p,i)=>{ p.ord=i; p.ordT=t; });
   saveProjects();
   // 先拉雲端合併再推（後端整份覆寫）：另一台比較晚排的順序不會被這台蓋掉，這台比較新的也會贏（Codex PR #117）
-  if (isVerified()) syncPull().then(merged=>{ if(merged) redrawAfterSync(); syncPush(); });
+  // 推送交給 syncPull：它只有拉成功、合併完、跟雲端不一樣才推；拉失敗（斷線、伺服器錯）就不推，順序留在本機，下次同步再送
+  if (isVerified()) syncPull().then(merged=>{ if(merged) redrawAfterSync(); });
 }
 function projCardIds(list){ return [...list.querySelectorAll('.proj-card')].map(c=>Number(c.dataset.pid)); }
 function initProjDrag(){
