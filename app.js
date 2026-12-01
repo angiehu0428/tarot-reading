@@ -270,8 +270,8 @@ Object.assign(T, {
   'set.font.head':{zh:'✦ 字級大小（看不清楚可調大）',en:'✦ Text size (make it bigger if hard to read)'},
   'font.lv0':{zh:'標準',en:'Normal'},'font.lv1':{zh:'大',en:'Large'},'font.lv2':{zh:'特大',en:'X-Large'},'font.lv3':{zh:'超大',en:'XX-Large'},
   'font.btn.title':{zh:'字級大小（點我放大）',en:'Text size (tap to enlarge)'},
-  'ann.title':{zh:'✦ 新功能：免費試 3 次 AI、新手教學 🔮',en:'✦ New: 3 Free AI Readings, Beginner Guide 🔮'},
-  'ann.body':{zh:'🙏 <strong style="color:var(--gold)">這陣子更新了十一件事：</strong><br><br><strong>✦ 新 免費試 3 次 AI 解讀</strong><br>第一次來、還沒訂閱過的，到「設定」填 Email、貼上信裡的驗證碼，就送你 3 次 AI 解讀（解牌、追問每次用 1 次），不用付錢 ✦<br><br><strong>✦ 新 新手教學</strong><br>首頁「📖 第一次玩？看教學」三步講完怎麼占卜，還能「帶我走一次」；解讀頁多了「看不懂？怎麼看這一頁」，講清楚位置、正位逆位、先看哪裡 ✦<br><br><strong>✦ 新 好友碼</strong><br>拿到朋友給的好友碼，到「設定」按「🎁 有好友碼？」就能免費用 AI 解讀 ✦<br><br><strong>✦ 新「複製牌（不含解讀）」</strong><br>只複製問題、牌陣和抽到的每一張牌（都標正位或逆位），不含解讀。解讀頁牌面下方、占卜記錄每一筆、專案裡每一筆點開後都有 ✦<br><br><strong>✦ 新 專案裡可以繼續追問</strong><br>專案裡每一筆會寫還可以追問幾次，點開能看之前的追問，按「繼續追問」接著問；事後加入專案的也一樣 ✦<br><br><strong>① 單獨占卜可以事後「加入專案」</strong><br>占完才想到要歸到某個專案也可以：在解讀頁最下面或「占卜記錄」按「加入專案」，選一個專案或當場開新的。牌、解讀和追問原樣放進去，不用重抽；之後在那個專案占卜，AI 會參考這一筆。放錯了，進專案按那一筆右上角的「移出專案」就好，占卜本身還留在占卜記錄 ✦<br><br><strong>② 上方多了「⌂ 首頁」</strong><br>看完長長的解讀不用滑到最底，左上角一按就回首頁 ✦<br><br><strong>③ 追問失敗可以「重送」</strong><br>AI 出錯或連線斷掉時，錯誤訊息下面有一顆「↻ 重送」，按了就用同一句再問一次，不用複製貼上（失敗的那次照樣不扣次數）✦<br><br><strong>④ 「複製牌＋解讀」</strong><br>整體解讀下面和頁面最底下都有，一次複製問題、抽到的牌、整體解讀和所有追問；每則追問回答也可以單獨複製 ✦<br><br><strong>⑤ 單牌解析更對題</strong><br>問公司、上班、離職這類職場問題，主題判斷比以前準，單牌解析多半會聚焦在「事業」的牌義，比較不會被當成感情題 ✦<br><br><strong>⑥ 訂閱改用 Email 驗證碼登入</strong><br>解鎖 AI 解牌要輸入信箱收到的 6 位數驗證碼，別人光知道你的 Email 用不了你的額度（剛付款完自動回到本站的不用輸入）。同一台裝置驗證一次，通常半年內不用再驗；清除瀏覽器資料後要再驗一次 ✦<br><br>💬 有任何問題都歡迎隨時回報 🙏',en:'🙏 <strong style="color:var(--gold)">Eleven recent updates:</strong><br><br><strong>✦ New: 3 free AI readings</strong><br>New here and never subscribed? Open Settings, enter your email and paste the code we send you to get 3 AI readings free (each reading or follow-up uses 1) ✦<br><br><strong>✦ New: Beginner guide</strong><br>"📖 New to tarot?" on the home page explains a reading in three steps, with "Walk me through it"; the reading page now has "Not sure what you\'re looking at?" covering positions, upright/reversed and where to start ✦<br><br><strong>✦ New: Friend codes</strong><br>Got a friend code? Settings → "🎁 Have a friend code?" for free AI readings ✦<br><br><strong>New: Copy cards only</strong><br>Copies just your question, the spread and every card drawn (each marked upright or reversed), without the reading. It is under the cards on the reading page, on every History entry, and on every project entry once opened ✦<br><br><strong>New: follow-ups inside projects</strong><br>Each project entry says how many follow-ups are left; open it to see earlier follow-ups and tap "Continue asking" to carry on — readings added to a project later too ✦<br><br><strong>1. Add a reading to a project afterwards</strong><br>Did a reading on its own and want it in a project after all? Tap "Add to Project" at the bottom of the reading or in History, then pick a project or start a new one. The cards, reading and follow-ups move in as they are — no redraw — and later readings in that project take it into account. Wrong project? Open it and tap "Remove" on that entry; the reading itself stays in History ✦<br><br><strong>2. "⌂ Home" at the top</strong><br>No more scrolling to the bottom of a long reading: the top-left button takes you straight home ✦<br><br><strong>3. Resend a failed follow-up</strong><br>If the AI errors or the connection drops, the error message now has a "↻ Resend" button that asks the same question again — no copy and paste (failed attempts still don\'t count) ✦<br><br><strong>4. Copy cards + reading</strong><br>Under the overall reading and at the bottom of the page: copies your question, the cards, the overall reading and every follow-up in one go. Each follow-up answer can also be copied on its own ✦<br><br><strong>5. Card-by-card meanings stay on topic</strong><br>Workplace questions (a company, a job, resigning) are recognised better, so the card-by-card reading usually focuses on the "career" meanings rather than treating them as love questions ✦<br><br><strong>6. Subscribers sign in with an emailed code</strong><br>Unlocking AI readings now needs the 6-digit code sent to your inbox, so knowing your email is not enough to use your quota (no code needed when you return straight from checkout). Verify once per device and you usually stay signed in for about 6 months; clearing your browser data means verifying again ✦<br><br>💬 Reports and feature wishes are always welcome 🙏'},
+  'ann.title':{zh:'✦ 新功能：專案拖拉排序、免費試 3 次 AI 🔮',en:'✦ New: Reorder Projects, 3 Free AI Readings 🔮'},
+  'ann.body':{zh:'🙏 <strong style="color:var(--gold)">這陣子更新了十二件事：</strong><br><br><strong>✦ 新 專案可以拖拉排序</strong><br>「專案占卜」頁每個專案左邊多了 ⋮⋮，按住上下拖就能排順序，常看的放最上面；有登入同步的話，別的裝置也會照這個順序 ✦<br><br><strong>✦ 新 免費試 3 次 AI 解讀</strong><br>第一次來、還沒訂閱過的，到「設定」填 Email、貼上信裡的驗證碼，就送你 3 次 AI 解讀（解牌、追問每次用 1 次），不用付錢 ✦<br><br><strong>✦ 新 新手教學</strong><br>首頁「📖 第一次玩？看教學」三步講完怎麼占卜，還能「帶我走一次」；解讀頁多了「看不懂？怎麼看這一頁」，講清楚位置、正位逆位、先看哪裡 ✦<br><br><strong>✦ 新 好友碼</strong><br>拿到朋友給的好友碼，到「設定」按「🎁 有好友碼？」就能免費用 AI 解讀 ✦<br><br><strong>✦ 新「複製牌（不含解讀）」</strong><br>只複製問題、牌陣和抽到的每一張牌（都標正位或逆位），不含解讀。解讀頁牌面下方、占卜記錄每一筆、專案裡每一筆點開後都有 ✦<br><br><strong>✦ 新 專案裡可以繼續追問</strong><br>專案裡每一筆會寫還可以追問幾次，點開能看之前的追問，按「繼續追問」接著問；事後加入專案的也一樣 ✦<br><br><strong>① 單獨占卜可以事後「加入專案」</strong><br>占完才想到要歸到某個專案也可以：在解讀頁最下面或「占卜記錄」按「加入專案」，選一個專案或當場開新的。牌、解讀和追問原樣放進去，不用重抽；之後在那個專案占卜，AI 會參考這一筆。放錯了，進專案按那一筆右上角的「移出專案」就好，占卜本身還留在占卜記錄 ✦<br><br><strong>② 上方多了「⌂ 首頁」</strong><br>看完長長的解讀不用滑到最底，左上角一按就回首頁 ✦<br><br><strong>③ 追問失敗可以「重送」</strong><br>AI 出錯或連線斷掉時，錯誤訊息下面有一顆「↻ 重送」，按了就用同一句再問一次，不用複製貼上（失敗的那次照樣不扣次數）✦<br><br><strong>④ 「複製牌＋解讀」</strong><br>整體解讀下面和頁面最底下都有，一次複製問題、抽到的牌、整體解讀和所有追問；每則追問回答也可以單獨複製 ✦<br><br><strong>⑤ 單牌解析更對題</strong><br>問公司、上班、離職這類職場問題，主題判斷比以前準，單牌解析多半會聚焦在「事業」的牌義，比較不會被當成感情題 ✦<br><br><strong>⑥ 訂閱改用 Email 驗證碼登入</strong><br>解鎖 AI 解牌要輸入信箱收到的 6 位數驗證碼，別人光知道你的 Email 用不了你的額度（剛付款完自動回到本站的不用輸入）。同一台裝置驗證一次，通常半年內不用再驗；清除瀏覽器資料後要再驗一次 ✦<br><br>💬 有任何問題都歡迎隨時回報 🙏',en:'🙏 <strong style="color:var(--gold)">Twelve recent updates:</strong><br><br><strong>✦ New: Reorder projects</strong><br>On the Projects page, hold ⋮⋮ on the left of a project and drag it up or down to put the ones you check most at the top; if you sync, your other devices follow the same order ✦<br><br><strong>✦ New: 3 free AI readings</strong><br>New here and never subscribed? Open Settings, enter your email and paste the code we send you to get 3 AI readings free (each reading or follow-up uses 1) ✦<br><br><strong>✦ New: Beginner guide</strong><br>"📖 New to tarot?" on the home page explains a reading in three steps, with "Walk me through it"; the reading page now has "Not sure what you\'re looking at?" covering positions, upright/reversed and where to start ✦<br><br><strong>✦ New: Friend codes</strong><br>Got a friend code? Settings → "🎁 Have a friend code?" for free AI readings ✦<br><br><strong>New: Copy cards only</strong><br>Copies just your question, the spread and every card drawn (each marked upright or reversed), without the reading. It is under the cards on the reading page, on every History entry, and on every project entry once opened ✦<br><br><strong>New: follow-ups inside projects</strong><br>Each project entry says how many follow-ups are left; open it to see earlier follow-ups and tap "Continue asking" to carry on — readings added to a project later too ✦<br><br><strong>1. Add a reading to a project afterwards</strong><br>Did a reading on its own and want it in a project after all? Tap "Add to Project" at the bottom of the reading or in History, then pick a project or start a new one. The cards, reading and follow-ups move in as they are — no redraw — and later readings in that project take it into account. Wrong project? Open it and tap "Remove" on that entry; the reading itself stays in History ✦<br><br><strong>2. "⌂ Home" at the top</strong><br>No more scrolling to the bottom of a long reading: the top-left button takes you straight home ✦<br><br><strong>3. Resend a failed follow-up</strong><br>If the AI errors or the connection drops, the error message now has a "↻ Resend" button that asks the same question again — no copy and paste (failed attempts still don\'t count) ✦<br><br><strong>4. Copy cards + reading</strong><br>Under the overall reading and at the bottom of the page: copies your question, the cards, the overall reading and every follow-up in one go. Each follow-up answer can also be copied on its own ✦<br><br><strong>5. Card-by-card meanings stay on topic</strong><br>Workplace questions (a company, a job, resigning) are recognised better, so the card-by-card reading usually focuses on the "career" meanings rather than treating them as love questions ✦<br><br><strong>6. Subscribers sign in with an emailed code</strong><br>Unlocking AI readings now needs the 6-digit code sent to your inbox, so knowing your email is not enough to use your quota (no code needed when you return straight from checkout). Verify once per device and you usually stay signed in for about 6 months; clearing your browser data means verifying again ✦<br><br>💬 Reports and feature wishes are always welcome 🙏'},
   'ann.feedback':{zh:'有問題或想許願新功能？點此回報 →',en:'Found a bug or have a feature wish? Tell us →'},
   'ann.ok':{zh:'我知道了',en:'Got it'},
   'pw.title':{zh:'✦ 免費的 AI 解讀用完了',en:'✦ Your free AI readings are used up'},
@@ -887,14 +887,18 @@ function getActiveProject() {
 // ══════════════════════════════════════════
 function renderProjectList() {
   const el = document.getElementById('proj-list');
+  initProjDrag();
+  if (projDragging) { projRedrawPending = true; return; }
   if (!S.projects.length) {
     el.innerHTML=`<p style="text-align:center;color:var(--muted);padding:20px">${L('還沒有專案，建立第一個吧','No projects yet — create your first one')}</p>`;
     return;
   }
-  el.innerHTML = S.projects.map(p => {
+  const many = S.projects.length > 1;
+  el.innerHTML = (many ? `<p class="proj-sort-hint">${L('按住左邊 ⋮⋮ 上下拖拉，可以排順序','Hold ⋮⋮ on the left and drag to reorder')}</p>` : '') + S.projects.map(p => {
     const cnt = p.readings.length;
     const last = cnt ? p.readings[cnt-1].date : L('尚無記錄','no records');
-    return `<div class="proj-card" onclick="viewProject(${p.id})">
+    return `<div class="proj-card" data-pid="${p.id}" onclick="viewProject(${p.id})">
+      ${many ? `<button type="button" class="proj-handle" aria-label="${L('拖拉排序（也可以用方向鍵上下移）','Drag to reorder (or use arrow keys)')}" onclick="event.stopPropagation()">⋮⋮</button>` : ''}
       <div class="proj-dot" style="background:${p.color}"></div>
       <div class="proj-info">
         <div class="proj-name">${p.name}</div>
@@ -904,6 +908,89 @@ function renderProjectList() {
       <div class="proj-arrow">›</div>
     </div>`;
   }).join('');
+}
+
+// 拖拉排序：用 pointer 事件（iPhone 的 Safari 不支援 HTML5 拖放），只有按住把手才會拖，卡片其他地方照樣點開專案
+// 順序存在每個專案的 ord（第幾個）＋ ordT（什麼時候排的）：跨裝置同步時，同一個專案用比較新排的那次
+let projDragging = false, projRedrawPending = false;
+function saveProjectOrder(ids){
+  const pos = new Map(ids.map((id,i)=>[id,i]));
+  const before = S.projects.map(p=>p.id).join();
+  S.projects.sort((a,b)=>(pos.has(a.id)?pos.get(a.id):1e9)-(pos.has(b.id)?pos.get(b.id):1e9));
+  if (S.projects.map(p=>p.id).join() === before) return;
+  const t = Date.now();
+  S.projects.forEach((p,i)=>{ p.ord=i; p.ordT=t; });
+  saveProjects();
+  // 先拉雲端合併再推（後端整份覆寫）：另一台比較晚排的順序不會被這台蓋掉，這台比較新的也會贏（Codex PR #117）
+  // 推送交給 syncPull：它只有拉成功、合併完、跟雲端不一樣才推；拉失敗（斷線、伺服器錯）就不推，順序留在本機，下次同步再送
+  if (isVerified()) syncPull().then(merged=>{ if(merged) redrawAfterSync(); });
+}
+function projCardIds(list){ return [...list.querySelectorAll('.proj-card')].map(c=>Number(c.dataset.pid)); }
+function initProjDrag(){
+  const list = document.getElementById('proj-list');
+  if (!list || list.dataset.dnd) return;
+  list.dataset.dnd = '1';
+  let drag = null;
+  // 捕捉綁在列表本身（不會被搬動）：搬卡片的 DOM 不會讓拖拉斷掉
+  const finish = (save) => {
+    if (!drag) return;
+    const d = drag; drag = null; projDragging = false;
+    cancelAnimationFrame(d.raf);
+    d.card.classList.remove('dragging');
+    try { list.releasePointerCapture(d.id); } catch(_) {}
+    if (save) saveProjectOrder(projCardIds(list));
+    else { const pos = new Map(d.orig.map((id,i)=>[id,i])); [...list.querySelectorAll('.proj-card')].sort((x,y)=>pos.get(Number(x.dataset.pid))-pos.get(Number(y.dataset.pid))).forEach(c=>list.appendChild(c)); }   // 被系統打斷：放回原本的順序
+    if (projRedrawPending) { projRedrawPending = false; renderProjectList(); }
+  };
+  const place = () => {
+    if (!drag) return;
+    const y = drag.y;
+    let before = null;
+    for (const c of list.querySelectorAll('.proj-card:not(.dragging)')) {
+      const r = c.getBoundingClientRect();
+      if (y < r.top + r.height/2) { before = c; break; }
+    }
+    if (before) { if (drag.card.nextElementSibling !== before) list.insertBefore(drag.card, before); }
+    else if (list.lastElementChild !== drag.card) list.appendChild(drag.card);
+  };
+  // 手指停在畫面上下邊緣也要一直捲
+  const tick = () => {
+    if (!drag) return;
+    const edge = 70, y = drag.y, h = window.innerHeight;
+    const v = y < edge ? -Math.ceil((edge - y) / 5) : y > h - edge ? Math.ceil((y - (h - edge)) / 5) : 0;
+    if (v) { window.scrollBy(0, v); place(); }
+    drag.raf = requestAnimationFrame(tick);
+  };
+  list.addEventListener('pointerdown', e => {
+    const h = e.target.closest('.proj-handle'); if (!h || drag) return;
+    const card = h.closest('.proj-card'); if (!card) return;
+    e.preventDefault();
+    try { list.setPointerCapture(e.pointerId); } catch(_) {}
+    drag = { card, id: e.pointerId, y: e.clientY, orig: projCardIds(list), raf: 0 };
+    projDragging = true;
+    card.classList.add('dragging');
+    drag.raf = requestAnimationFrame(tick);
+  });
+  list.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    e.preventDefault();
+    drag.y = e.clientY;
+    place();
+  });
+  list.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) finish(true); });
+  list.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) finish(false); });
+  list.addEventListener('lostpointercapture', e => { if (drag && e.pointerId === drag.id) finish(true); });
+  // 鍵盤：把手上按方向鍵上下移一格
+  list.addEventListener('keydown', e => {
+    const h = e.target.closest('.proj-handle'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    const card = h.closest('.proj-card');
+    const sib = e.key === 'ArrowUp' ? card.previousElementSibling : card.nextElementSibling;
+    if (!sib || !sib.classList.contains('proj-card')) return;
+    if (e.key === 'ArrowUp') list.insertBefore(card, sib); else list.insertBefore(sib, card);
+    h.focus();
+    saveProjectOrder(projCardIds(list));
+  });
 }
 
 // ══════════════════════════════════════════
@@ -935,6 +1022,8 @@ function createProject() {
     createdAt: new Date().toLocaleDateString(LANG==='en'?'en-US':'zh-TW'),
     readings: []
   };
+  const ords = S.projects.filter(p=>p.ord!=null).map(p=>p.ord);
+  if (ords.length) { proj.ord = Math.min(...ords) - 1; proj.ordT = Date.now(); }
   S.projects.unshift(proj);
   saveProjects();
   S.activeProjectId = proj.id;
@@ -1098,6 +1187,8 @@ function addToNewProject() {
     createdAt: new Date().toLocaleDateString(LANG==='en'?'en-US':'zh-TW'),
     readings: []
   };
+  const ords = S.projects.filter(p=>p.ord!=null).map(p=>p.ord);
+  if (ords.length) { proj.ord = Math.min(...ords) - 1; proj.ordT = Date.now(); }
   S.projects.unshift(proj);
   addReadingToProject(proj.id);
 }
@@ -3416,9 +3507,11 @@ function mergeProjects(local, cloud){
       if(p.desc!=null) tgt.desc=p.desc;
       if(p.color) tgt.color=p.color;
       if(p.createdAt) tgt.createdAt=p.createdAt;
+      if(p.ord!=null && (tgt.ord==null || (p.ordT||0)>(tgt.ordT||0) || ((p.ordT||0)===(tgt.ordT||0) && p.ord<tgt.ord))){ tgt.ord=p.ord; tgt.ordT=p.ordT; }
     }
   });
-  return Object.values(map).map(p=>{
+  const ordKey=p=>p.ord==null?-Infinity:p.ord;
+  return Object.values(map).sort((a,b)=>{ const x=ordKey(a), y=ordKey(b); return x!==y?(x<y?-1:1):(Number(b.id)||0)-(Number(a.id)||0); }).map(p=>{
     // 最後一次動作是「移出」的占卜不留在專案裡（不然另一台裝置的舊副本會把它補回來）
     p.readings=p.readings.filter(r=>!projRemoved(p, r.id));
     if(!Object.keys(p.mv).length) delete p.mv;
@@ -3641,8 +3734,8 @@ async function submitReport(){
 }
 // 一次性公告（沒看過的人會看到一次，關閉後不再跳；要發新公告換新的 ANNOUNCE_ID 即可）
 // 注意：App 內瀏覽器（LINE/FB）可能每次清除儲存，這類用戶每次開啟仍會視為「第一次」看到一次
-const ANNOUNCE_ID = '2026-11-23-free-trial';
-const ANNOUNCE_EXPIRES = new Date('2027-02-28T00:00:00'); // 到期日：讓第一次來的訪客持續看得到
+const ANNOUNCE_ID = '2026-12-02-project-sort';
+const ANNOUNCE_EXPIRES = new Date('2027-03-31T00:00:00'); // 到期日：讓第一次來的訪客持續看得到
 // 儲存三層備援：localStorage（跨次）→ sessionStorage（LINE/FB 等 App 內瀏覽器常清 localStorage）
 // → 記憶體（隱私模式下兩者都可能不可用），確保同一次瀏覽絕不重複跳出
 let announceSeen=false;
@@ -3800,6 +3893,9 @@ function toggleAiInfo(){
 //  更新紀錄 CHANGELOG（新項目加在最上面；中英務必同步）
 // ══════════════════════════════════════════
 const CHANGELOG = [
+  { date:'2026-12-02',
+    zh:['「專案占卜」頁可以拖拉排序：按住專案左邊的 ⋮⋮ 上下拖（電腦也可以用方向鍵），有同步的話其他裝置跟著同一個順序'],
+    en:['Projects can be reordered: hold ⋮⋮ on the left of a project and drag (or use the arrow keys on a computer); synced devices follow the same order'] },
   { date:'2026-12-01',
     zh:['問健康的題目（例如提到生病、開刀、看醫生、懷孕）不會再被當成感情題解讀'],
     en:['Health questions (mentioning illness, surgery, doctors, pregnancy and so on) are no longer read as love questions'] },
