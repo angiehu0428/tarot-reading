@@ -33,6 +33,7 @@ const cases = [
   ['我的胃痛什麼時候會好', 'health'],
   ['這次有機會懷孕嗎', 'health'],
   ['他住院後恢復得如何', 'health'],
+  ['化療還是先吃藥觀察，他會好轉嗎', 'health'],
   ['他的身體狀況和我們的關係', 'health'],
   ['分手後好心痛', 'love'],
   ['Will her surgery go well?', 'health'],
