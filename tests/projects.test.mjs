@@ -141,8 +141,16 @@ test('沒排過的（舊資料、別台新建）放最前面，其他照 ord', (
   const out = mergeProjects([po(1, 1, 100), po(2, 0, 100)], [po(9)]);
   assert.deepEqual(out.map(p => p.id), [9, 2, 1]);
 });
-test('都沒排過：維持原本合併的順序（真的 id 是 Date.now()，不會被物件鍵當成數字排序）', () => {
+test('都沒排過：新的專案在前（跟新建時放最上面一樣），兩邊誰先合併結果都一樣', () => {
   const T = 1764000000000;
-  const out = mergeProjects([po(T + 1), po(T + 2)], [po(T + 3)]);
-  assert.deepEqual(out.map(p => p.id), [T + 3, T + 1, T + 2]);
+  const a = [po(T + 1), po(T + 2)], b = [po(T + 3)];
+  assert.deepEqual(mergeProjects(a, b).map(p => p.id), [T + 3, T + 2, T + 1]);
+  assert.deepEqual(mergeProjects(b, a).map(p => p.id), [T + 3, T + 2, T + 1]);
+});
+test('雙向合併結果一樣：排序時間相同取 ord 小的；名次相同照 id', () => {
+  const x = [po(1, 0, 500), po(2, 1, 500), po(3, 0, 100)];
+  const y = [po(1, 1, 500), po(2, 1, 400), po(4, 0, 100)];
+  const ab = mergeProjects(x, y).map(p => [p.id, p.ord]), ba = mergeProjects(y, x).map(p => [p.id, p.ord]);
+  assert.deepEqual(ab, ba);
+  assert.deepEqual(ab, [[4, 0], [3, 0], [1, 0], [2, 1]]);
 });

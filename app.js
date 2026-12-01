@@ -888,6 +888,7 @@ function getActiveProject() {
 function renderProjectList() {
   const el = document.getElementById('proj-list');
   initProjDrag();
+  if (projDragging) { projRedrawPending = true; return; }
   if (!S.projects.length) {
     el.innerHTML=`<p style="text-align:center;color:var(--muted);padding:20px">${L('還沒有專案，建立第一個吧','No projects yet — create your first one')}</p>`;
     return;
@@ -911,6 +912,7 @@ function renderProjectList() {
 
 // 拖拉排序：用 pointer 事件（iPhone 的 Safari 不支援 HTML5 拖放），只有按住把手才會拖，卡片其他地方照樣點開專案
 // 順序存在每個專案的 ord（第幾個）＋ ordT（什麼時候排的）：跨裝置同步時，同一個專案用比較新排的那次
+let projDragging = false, projRedrawPending = false;
 function saveProjectOrder(ids){
   const pos = new Map(ids.map((id,i)=>[id,i]));
   const before = S.projects.map(p=>p.id).join();
@@ -919,7 +921,8 @@ function saveProjectOrder(ids){
   const t = Date.now();
   S.projects.forEach((p,i)=>{ p.ord=i; p.ordT=t; });
   saveProjects();
-  syncPush();
+  // 先拉雲端合併再推（後端整份覆寫）：另一台比較晚排的順序不會被這台蓋掉，這台比較新的也會贏（Codex PR #117）
+  if (isVerified()) syncPull().then(merged=>{ if(merged) redrawAfterSync(); syncPush(); });
 }
 function projCardIds(list){ return [...list.querySelectorAll('.proj-card')].map(c=>Number(c.dataset.pid)); }
 function initProjDrag(){
@@ -927,18 +930,20 @@ function initProjDrag(){
   if (!list || list.dataset.dnd) return;
   list.dataset.dnd = '1';
   let drag = null;
-  list.addEventListener('pointerdown', e => {
-    const h = e.target.closest('.proj-handle'); if (!h) return;
-    const card = h.closest('.proj-card'); if (!card) return;
-    e.preventDefault();
-    try { h.setPointerCapture(e.pointerId); } catch(_) {}
-    drag = { card, id: e.pointerId };
-    card.classList.add('dragging');
-  });
-  list.addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    e.preventDefault();
-    const y = e.clientY;
+  // 捕捉綁在列表本身（不會被搬動）：搬卡片的 DOM 不會讓拖拉斷掉
+  const finish = (save) => {
+    if (!drag) return;
+    const d = drag; drag = null; projDragging = false;
+    cancelAnimationFrame(d.raf);
+    d.card.classList.remove('dragging');
+    try { list.releasePointerCapture(d.id); } catch(_) {}
+    if (save) saveProjectOrder(projCardIds(list));
+    else { const pos = new Map(d.orig.map((id,i)=>[id,i])); [...list.querySelectorAll('.proj-card')].sort((x,y)=>pos.get(Number(x.dataset.pid))-pos.get(Number(y.dataset.pid))).forEach(c=>list.appendChild(c)); }   // 被系統打斷：放回原本的順序
+    if (projRedrawPending) { projRedrawPending = false; renderProjectList(); }
+  };
+  const place = () => {
+    if (!drag) return;
+    const y = drag.y;
     let before = null;
     for (const c of list.querySelectorAll('.proj-card:not(.dragging)')) {
       const r = c.getBoundingClientRect();
@@ -946,17 +951,34 @@ function initProjDrag(){
     }
     if (before) { if (drag.card.nextElementSibling !== before) list.insertBefore(drag.card, before); }
     else if (list.lastElementChild !== drag.card) list.appendChild(drag.card);
-    // 拖到畫面上下邊緣：跟著捲
-    if (y < 70) window.scrollBy(0, -14); else if (y > window.innerHeight - 70) window.scrollBy(0, 14);
-  });
-  const end = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    drag.card.classList.remove('dragging');
-    drag = null;
-    saveProjectOrder(projCardIds(list));
   };
-  list.addEventListener('pointerup', end);
-  list.addEventListener('pointercancel', end);
+  // 手指停在畫面上下邊緣也要一直捲
+  const tick = () => {
+    if (!drag) return;
+    const edge = 70, y = drag.y, h = window.innerHeight;
+    const v = y < edge ? -Math.ceil((edge - y) / 5) : y > h - edge ? Math.ceil((y - (h - edge)) / 5) : 0;
+    if (v) { window.scrollBy(0, v); place(); }
+    drag.raf = requestAnimationFrame(tick);
+  };
+  list.addEventListener('pointerdown', e => {
+    const h = e.target.closest('.proj-handle'); if (!h || drag) return;
+    const card = h.closest('.proj-card'); if (!card) return;
+    e.preventDefault();
+    try { list.setPointerCapture(e.pointerId); } catch(_) {}
+    drag = { card, id: e.pointerId, y: e.clientY, orig: projCardIds(list), raf: 0 };
+    projDragging = true;
+    card.classList.add('dragging');
+    drag.raf = requestAnimationFrame(tick);
+  });
+  list.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    e.preventDefault();
+    drag.y = e.clientY;
+    place();
+  });
+  list.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) finish(true); });
+  list.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) finish(false); });
+  list.addEventListener('lostpointercapture', e => { if (drag && e.pointerId === drag.id) finish(true); });
   // 鍵盤：把手上按方向鍵上下移一格
   list.addEventListener('keydown', e => {
     const h = e.target.closest('.proj-handle'); if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
@@ -3484,11 +3506,11 @@ function mergeProjects(local, cloud){
       if(p.desc!=null) tgt.desc=p.desc;
       if(p.color) tgt.color=p.color;
       if(p.createdAt) tgt.createdAt=p.createdAt;
-      if(p.ord!=null && (tgt.ord==null || (p.ordT||0)>=(tgt.ordT||0))){ tgt.ord=p.ord; tgt.ordT=p.ordT; }
+      if(p.ord!=null && (tgt.ord==null || (p.ordT||0)>(tgt.ordT||0) || ((p.ordT||0)===(tgt.ordT||0) && p.ord<tgt.ord))){ tgt.ord=p.ord; tgt.ordT=p.ordT; }
     }
   });
   const ordKey=p=>p.ord==null?-Infinity:p.ord;
-  return Object.values(map).sort((a,b)=>{ const x=ordKey(a), y=ordKey(b); return x===y?0:(x<y?-1:1); }).map(p=>{
+  return Object.values(map).sort((a,b)=>{ const x=ordKey(a), y=ordKey(b); return x!==y?(x<y?-1:1):(Number(b.id)||0)-(Number(a.id)||0); }).map(p=>{
     // 最後一次動作是「移出」的占卜不留在專案裡（不然另一台裝置的舊副本會把它補回來）
     p.readings=p.readings.filter(r=>!projRemoved(p, r.id));
     if(!Object.keys(p.mv).length) delete p.mv;
@@ -3712,7 +3734,7 @@ async function submitReport(){
 // 一次性公告（沒看過的人會看到一次，關閉後不再跳；要發新公告換新的 ANNOUNCE_ID 即可）
 // 注意：App 內瀏覽器（LINE/FB）可能每次清除儲存，這類用戶每次開啟仍會視為「第一次」看到一次
 const ANNOUNCE_ID = '2026-12-02-project-sort';
-const ANNOUNCE_EXPIRES = new Date('2027-02-28T00:00:00'); // 到期日：讓第一次來的訪客持續看得到
+const ANNOUNCE_EXPIRES = new Date('2027-03-31T00:00:00'); // 到期日：讓第一次來的訪客持續看得到
 // 儲存三層備援：localStorage（跨次）→ sessionStorage（LINE/FB 等 App 內瀏覽器常清 localStorage）
 // → 記憶體（隱私模式下兩者都可能不可用），確保同一次瀏覽絕不重複跳出
 let announceSeen=false;
