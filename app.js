@@ -1500,6 +1500,8 @@ function cardFaceHTML(card,rev){
 //  READING
 // ══════════════════════════════════════════
 // 免費次數（新手體驗／好友碼）用完：worker 回 402 → 跳訂閱視窗；按「先不要」就照一般解牌看
+// 只有新手體驗／好友帳號點數用完才跳訂閱視窗；已訂閱的人（含站主）點數不足走一般錯誤訊息（2026-12-02）
+function shouldOpenPaywall(err){ return !!(err && err.noCredits && err.creditOnly); }
 function noCreditsError(data){
   CREDITS=0; renderCreditUI();
   const e=new Error(extractErrMsg(data && data.error, L('AI 點數不足','Not enough credits')));
@@ -1707,7 +1709,7 @@ function runAIReading(){
       return;
     }
     const fb=fbRender();
-    if(err && err.noCredits && err.creditOnly){
+    if(shouldOpenPaywall(err)){
       // 免費次數用完（只限新手體驗／好友帳號）：照一般解牌顯示，跳訂閱視窗問要不要（不要就關掉看下面的解讀）
       // 已訂閱的人（含站主）點數不足不跳訂閱視窗，走下面的一般錯誤訊息（2026-12-02 Angie 站主被叫去訂閱）
       document.getElementById('interp-main').innerHTML=`${fb}`;
@@ -3916,6 +3918,9 @@ function toggleAiInfo(){
 //  更新紀錄 CHANGELOG（新項目加在最上面；中英務必同步）
 // ══════════════════════════════════════════
 const CHANGELOG = [
+  { date:'2026-12-02',
+    zh:['修正：AI 塞車時，已訂閱的人會被誤跳「免費的 AI 解讀用完了」訂閱視窗；現在會顯示「AI 現在太忙，請稍後再試」'],
+    en:['Fixed: when the AI was overloaded, subscribers could wrongly see the "free AI readings used up" subscribe prompt; it now says the AI is busy, try again shortly'] },
   { date:'2026-12-02',
     zh:['Gemini 推出新版當天大塞車：AI 解牌遇到模型忙線或沒回應，會自動換其他模型，不再卡住等很久；塞車期間頁面上方會顯示通知'],
     en:['Gemini had a rush on its new release day: when a model is busy or doesn\'t respond, AI readings now switch to another model instead of hanging; a notice shows at the top while it lasts'] },
