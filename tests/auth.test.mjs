@@ -691,5 +691,11 @@ test('Google 402（站方預付額度用完）：/gemini 回 503 upstreamBilling
   const s2 = await call(e, '/gemini', { ...ASK, spend: true }, tok);
   assert.equal(s2.status, 503); assert.equal(await balOf(e, PAID), 2);
   assert.equal(net.telegram.filter(x => /預付額度/.test(x)).length, 1); // 一小時只通知一次
+  // 額度用完但 Google 回 429：看訊息，也算維護中，不是忙線
+  globalThis.fetch = async (url, init) => String(url).startsWith('https://generativelanguage.googleapis.com/')
+    ? new Response(JSON.stringify({ error: { code: 429, message: 'Your prepayment credits are depleted.' } }), { status: 429 })
+    : orig(url, init);
+  const g3 = await call(e, '/gemini', ASK, tok);
+  assert.equal(g3.status, 503); assert.equal(g3.data.upstreamBilling, true);
   globalThis.fetch = orig;
 });

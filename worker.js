@@ -1303,16 +1303,17 @@ async function geminiCall(request, env, s, geminiBody, spend, hold, trialOnly = 
     await env.TAROT_KV.put(dk, String(used + 1), { expirationTtl: 60 * 60 * 24 * 3 });
     await env.TAROT_KV.put(uk, String(uUsed + 1), { expirationTtl: 60 * 60 * 24 * 2 });
   }
-  // Google 回 429（塞車／請求太多）不要原樣轉給前端：前端把 429 當成「本站每日上限到了」，
-  // 會改扣點重試、點數 0 就跳訂閱視窗（2026-12-02 Angie 站主帳號被叫去訂閱）。一律改成 503「AI 忙線」
-  if (resp.status === 429) {
-    return json({ error: 'AI 現在太忙，請稍後再試一次 / The AI is busy right now — please try again in a moment', upstreamBusy: true }, 503, request);
-  }
+  // 放在 429 判斷之前：額度用完有時也回 429，訊息才準
   // Google 回 402（站方 Gemini 預付額度用完，2026-12-03 實際發生）：跟用戶的點數無關，不能原樣轉 402
   // （前端把 402 當「你的點數不足」）。改回 503「AI 維護中」，並通知站長去 AI Studio 加值（一小時吵一次）
   if (resp.status === 402 || /prepayment credits are depleted/i.test(String(data && data.error && data.error.message || ''))) {
     await alertOnce(env, 'gemini-billing', '🚨 塔羅 AI 全停：Google Gemini 預付額度用完（prepayment credits depleted）。請到 https://aistudio.google.com/billing 加值，建議開自動加值');
     return json({ error: 'AI 解牌暫時維護中，請稍後再試；這次不扣次數 / AI readings are under maintenance — please try again later. This attempt was not counted.', upstreamBilling: true }, 503, request);
+  }
+  // Google 回 429（塞車／請求太多）不要原樣轉給前端：前端把 429 當成「本站每日上限到了」，
+  // 會改扣點重試、點數 0 就跳訂閱視窗（2026-12-02 Angie 站主帳號被叫去訂閱）。一律改成 503「AI 忙線」
+  if (resp.status === 429) {
+    return json({ error: 'AI 現在太忙，請稍後再試一次 / The AI is busy right now — please try again in a moment', upstreamBusy: true }, 503, request);
   }
   return json(data, resp.status, request);
 }
