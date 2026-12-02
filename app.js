@@ -3916,6 +3916,9 @@ function toggleAiInfo(){
 // ══════════════════════════════════════════
 const CHANGELOG = [
   { date:'2026-12-02',
+    zh:['Gemini 推出新版當天大塞車：AI 解牌遇到模型忙線或沒回應，會自動換其他模型，不再卡住等很久；塞車期間頁面上方會顯示通知'],
+    en:['Gemini had a rush on its new release day: when a model is busy or doesn\'t respond, AI readings now switch to another model instead of hanging; a notice shows at the top while it lasts'] },
+  { date:'2026-12-02',
     zh:['「專案占卜」頁可以拖拉排序：按住專案左邊的 ⋮⋮ 上下拖（電腦也可以用方向鍵），有同步的話其他裝置跟著同一個順序'],
     en:['Projects can be reordered: hold ⋮⋮ on the left of a project and drag (or use the arrow keys on a computer); synced devices follow the same order'] },
   { date:'2026-12-01',
