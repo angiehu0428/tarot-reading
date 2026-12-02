@@ -65,7 +65,7 @@ async function geminiFetch(url, init = {}, timeoutMs = 120000) {
 }
 
 // 改 worker 時一起改，才能從 /version 確認 Cloudflare 真的部署了新版本
-const WORKER_VERSION = '2026.12.02c';
+const WORKER_VERSION = '2026.12.03';
 
 const ALLOWED_ORIGINS = [
   'https://angiehu0428.github.io',
