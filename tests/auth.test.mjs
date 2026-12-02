@@ -631,3 +631,30 @@ test('新手體驗每天全站最多用 600 次 AI：攢點數也卡得住，額
   assert.equal(r.status, 429); assert.equal(r.data.capped, true);
   assert.equal(net.gemini, before); assert.equal(await balOf(e, NEWBIE), 3);
 });
+
+test('站主（OWNER_EMAILS）：驗證碼登入就能用 AI、同步，不受每人每日上限；別人照舊；沒 token 冒充不了', async () => {
+  const kv = fakeKV(); const net = fakeNet(); const OWNER = 'owner@example.com';
+  const e = env(kv, { OWNER_EMAILS: ' Owner@Example.com , other-owner@example.com' });
+  await kv.put(`hist:${OWNER}`, JSON.stringify({ readings: [], full: [] })); // 同步過記錄＝原本會被當訂閱到期
+  // 只填 email、沒 token：一樣 401
+  assert.equal((await call(e, '/gemini', { email: OWNER, body: { contents: [] } })).status, 401);
+  const tok = await login(e, net, OWNER);
+  assert.equal(kv.m.get(`trial:${OWNER}`), undefined); // 不送新手體驗
+  assert.equal((await call(e, '/check', {}, tok)).data.verified, true);
+  assert.equal((await call(e, '/credits', {}, tok)).status, 200);
+  assert.equal((await call(e, '/sync', { action: 'pull' }, tok)).status, 200);
+  await kv.put(`ucount:${OWNER}:${new Date().toISOString().slice(0, 10)}`, '999'); // 早超過每人每日 30 次
+  const g = await call(e, '/gemini', { body: { contents: [{ parts: [{ text: 'hi' }] }] } }, tok);
+  assert.equal(g.status, 200, JSON.stringify(g.data));
+  // 一般人：同步過記錄、沒付費 → 照舊 403
+  const OLD = 'someone@example.com';
+  await kv.put(`hist:${OLD}`, JSON.stringify({ readings: [], full: [] }));
+  await call(e, '/auth/start', { email: OLD });
+  const o = await call(e, '/auth/verify', { email: OLD, code: codeFrom(net.emails.at(-1)) });
+  assert.equal(o.status, 403); assert.equal(o.data.lapsed, true);
+  // 沒設 OWNER_EMAILS：站主也是一般人
+  const kv2 = fakeKV(); const net2 = fakeNet(); const e2 = env(kv2);
+  await kv2.put(`hist:${OWNER}`, '{}');
+  await call(e2, '/auth/start', { email: OWNER });
+  assert.equal((await call(e2, '/auth/verify', { email: OWNER, code: codeFrom(net2.emails.at(-1)) })).status, 403);
+});
