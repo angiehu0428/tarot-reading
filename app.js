@@ -1717,7 +1717,9 @@ function runAIReading(){
       openPaywall();
       return;
     }
-    document.getElementById('interp-main').innerHTML=`${fb}${unlockCtaHtml()}${retryBarHtml()}
+    // 已登入的訂閱者（含站主）出錯時不放「解鎖」推銷，只給錯誤訊息＋重試（2026-12-02）
+    const cta=(verified && !getPlan()) ? '' : unlockCtaHtml();
+    document.getElementById('interp-main').innerHTML=`${fb}${cta}${retryBarHtml()}
       <div style="font-size:.72rem;color:var(--red);margin-top:10px;opacity:.7">${L('（AI 暫時無法連線：','(AI temporarily unavailable: ')}${friendlyApiErr(err.message)}）
         <a href="javascript:void(0)" onclick="reportProblem('ai-fail')" style="color:rgba(212,175,55,.7);margin-left:6px">${L('回報問題','Report')}</a></div>`;
     autoSaveDraw();
