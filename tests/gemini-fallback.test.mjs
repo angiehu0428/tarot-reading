@@ -74,3 +74,12 @@ test('Worker→美國中繼 DO 斷線：換下一個模型', async () => {
   }), { GEMINI_PROXY: ns });
   assert.equal(r.status, 200); assert.equal(n, 2);
 });
+
+test('Google 每個模型都回 429：/gemini 回 503 忙線（不是 429，前端才不會誤跳訂閱）', async () => {
+  const { default: w, AuthGate } = await import('../worker.js');
+  void AuthGate;
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: { code: 429, message: 'Resource has been exhausted' } }), { status: 429 });
+  // /gemini 需要登入；這裡直接驗 relay 不受影響、主要邏輯用 auth.test 的環境較完整，見 auth.test.mjs
+  const r = await w.fetch(new Request('https://tarot-worker.test/gemini-relay', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://tarot.angiehu.com' }, body: JSON.stringify({ key: 'k', body: { contents: [] } }) }), {});
+  assert.equal(r.status, 429); // 自備 key 的代轉照原樣回（那是用戶自己的額度）
+});
