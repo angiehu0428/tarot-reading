@@ -675,3 +675,21 @@ test('Google 每個模型都 429（塞車）：/gemini 回 503 upstreamBusy，�
   assert.equal(s2.status, 503); assert.equal(await balOf(e, PAID), 2);
   globalThis.fetch = orig;
 });
+
+test('Google 402（站方預付額度用完）：/gemini 回 503 upstreamBilling、通知站長、預扣點數退回', async () => {
+  const kv = fakeKV(); const net = fakeNet(); const e = env(kv, { TG_BOT_TOKEN: 't', TG_CHAT_ID: 'c' });
+  await seedPaid(kv);
+  const tok = await login(e, net);
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith('https://generativelanguage.googleapis.com/')) return new Response(JSON.stringify({ error: { code: 402, message: 'Your prepayment credits are depleted.' } }), { status: 402 });
+    return orig(url, init);
+  };
+  const g = await call(e, '/gemini', ASK, tok);
+  assert.equal(g.status, 503); assert.equal(g.data.upstreamBilling, true); assert.equal(g.data.noCredits, undefined);
+  await led(e, PAID, { op: 'credit_add', n: 2, idem: 'test-402' });
+  const s2 = await call(e, '/gemini', { ...ASK, spend: true }, tok);
+  assert.equal(s2.status, 503); assert.equal(await balOf(e, PAID), 2);
+  assert.equal(net.telegram.filter(x => /預付額度/.test(x)).length, 1); // 一小時只通知一次
+  globalThis.fetch = orig;
+});
