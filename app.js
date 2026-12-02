@@ -1714,7 +1714,8 @@ function runAIReading(){
     if(shouldOpenPaywall(err)){
       // 免費次數用完（只限新手體驗／好友帳號）：照一般解牌顯示，跳訂閱視窗問要不要（不要就關掉看下面的解讀）
       // 已訂閱的人（含站主）點數不足不跳訂閱視窗，走下面的一般錯誤訊息（2026-12-02 Angie 站主被叫去訂閱）
-      document.getElementById('interp-main').innerHTML=`${fb}`;
+      // 一律留重試鈕：萬一判斷錯（例如 2026-12-02 站主被誤擋），關掉視窗還能直接再試（Angie 12/03）
+      document.getElementById('interp-main').innerHTML=`${fb}${retryBarHtml()}`;
       autoSaveDraw();
       openPaywall();
       return;
@@ -3922,6 +3923,9 @@ function toggleAiInfo(){
 //  更新紀錄 CHANGELOG（新項目加在最上面；中英務必同步）
 // ══════════════════════════════════════════
 const CHANGELOG = [
+  { date:'2026-12-03',
+    zh:['跳出訂閱視窗時，關掉後解讀下方也有「🔄 重試 AI 解析」，不用重抽'],
+    en:['When the subscribe prompt appears, closing it now leaves a "🔄 Retry AI reading" button under the reading — no need to redraw'] },
   { date:'2026-12-02',
     zh:['修正：AI 塞車時，已訂閱的人會被誤跳「免費的 AI 解讀用完了」訂閱視窗；現在會顯示「AI 現在太忙，請稍後再試」'],
     en:['Fixed: when the AI was overloaded, subscribers could wrongly see the "free AI readings used up" subscribe prompt; it now says the AI is busy, try again shortly'] },
