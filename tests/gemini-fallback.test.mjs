@@ -33,3 +33,31 @@ test('全部模型都掛：回最後一次的 503，不會丟例外', async () =
   assert.equal(r.status, 503);
   assert.match((await r.json()).error.message, /timeout or network/);
 });
+
+test('標頭先到、內容讀到一半斷掉 → 也算失敗、換下一個模型', async () => {
+  let n = 0;
+  globalThis.fetch = async () => {
+    n++;
+    if (n === 1) {
+      const body = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{"cand')); c.error(new Error('stream cut')); } });
+      return new Response(body, { status: 200 });
+    }
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }), { status: 200 });
+  };
+  const r = await relay();
+  assert.equal(r.status, 200); assert.equal(n, 2);
+});
+
+test('美國中繼 DO：收下 x-gp-timeout 當時限、不轉給 Google', async () => {
+  const { GeminiProxy } = await import('../worker.js');
+  let seen;
+  globalThis.fetch = async (url, init) => { seen = init; return new Response('{}', { status: 200 }); };
+  const res = await new GeminiProxy({}, {}).fetch(new Request('https://gemini-proxy/', {
+    method: 'POST', body: '{}',
+    headers: { 'x-gp-target': 'https://generativelanguage.googleapis.com/v1beta/models/m:generateContent', 'x-gp-timeout': '30000', 'x-goog-api-key': 'k' },
+  }));
+  assert.equal(res.status, 200);
+  assert.ok(seen.signal);
+  const h = new Headers(seen.headers);
+  assert.equal(h.get('x-gp-timeout'), null); assert.equal(h.get('x-gp-target'), null); assert.equal(h.get('x-goog-api-key'), 'k');
+});

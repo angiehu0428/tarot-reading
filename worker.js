@@ -17,9 +17,9 @@ function todayKey() { return 'count:' + new Date().toISOString().slice(0, 10); }
 // 備援清單：主模型 404（已下架/改名）時依序嘗試，避免單一模型異動就整站中斷。
 const GEMINI_MODEL = 'gemini-3.8-flash';
 // 2026-12-02 Gemini 4 推出當天主力模型大量 503／吊著不回，lite 系列跟 3.7-flash 還活著 → 備援加長
-const GEMINI_MODEL_FALLBACKS = ['gemini-3.7-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite']; // gemini-2.5-* 已下架（2026-08）
+const GEMINI_MODEL_FALLBACKS = ['gemini-3.7-flash', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite']; // gemini-2.5-* 已下架（2026-08）
 // 每個模型最多等多久（毫秒）：前面的模型等短一點，忙線就趕快換；最後一個等久一點
-const GEMINI_ATTEMPT_MS = 15000, GEMINI_LAST_ATTEMPT_MS = 60000;
+const GEMINI_ATTEMPT_MS = 30000, GEMINI_LAST_ATTEMPT_MS = 60000;
 // Gemini 一律從美國出去：Worker 被排到香港機房時 Google 回 400「User location is not supported」，
 // [placement] 只是建議擋不住。打 Gemini 的請求交給建在 us jurisdiction 的 Durable Object 轉送（硬限制只在美國跑）。
 // 只轉 generativelanguage 的網址，不當任意代理；沒綁定（測試／本機）就直接 fetch。
@@ -40,7 +40,10 @@ export class GeminiProxy {
 // 逾時／連線失敗 → 回一個「503 UNAVAILABLE」，讓 shouldTryNextModel 換下一個模型
 async function timedGeminiFetch(url, init, ms) {
   try {
-    return await fetch(url, { ...init, signal: AbortSignal.timeout(ms) });
+    // 內容也要在時限內讀完：Gemini 有時先回標頭、內容卡住
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(ms) });
+    const buf = await res.arrayBuffer();
+    return new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers });
   } catch (e) {
     return new Response(JSON.stringify({ error: { code: 503, status: 'UNAVAILABLE', message: `timeout or network error after ${ms}ms` } }), { status: 503, headers: { 'Content-Type': 'application/json' } });
   }
