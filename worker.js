@@ -650,7 +650,14 @@ function normEmail(v) { return String(v || '').toLowerCase().trim().slice(0, 254
 // 能不能登入、用 AI：付費記錄（email:）優先；沒有（從沒付過、或訂閱到期被 webhook 刪掉）就看好友記錄（friend:）。
 // 兩個分開存，訂閱到期不會連好友兌換來的點數都用不了。
 // 第三順位：新手體驗（trial:，第一次登入自動送 TRIAL_CREDITS 次，見 grantTrial）
+// 站主（Angie 2026-12-02：「我自己的帳號怎麼要我去訂閱」）：secret OWNER_EMAILS（逗號分隔）裡的 email
+// 視同永久訂閱，且不受每人每日上限。名單只放 Cloudflare secret——repo 是公開的，email 不進程式碼。
+// 身分一樣要先過驗證碼登入（session token），只填 email 冒充不了。
+function isOwner(env, e) {
+  return !!e && String(env.OWNER_EMAILS || '').split(',').map(normEmail).filter(Boolean).includes(e);
+}
 async function accessRecord(env, e) {
+  if (isOwner(env, e)) return JSON.stringify({ verified: true, plan: 'owner' });
   return (await env.TAROT_KV.get(`email:${e}`)) || (await env.TAROT_KV.get(`friend:${e}`)) || (await env.TAROT_KV.get(`trial:${e}`));
 }
 // ── 新手體驗（Angie 2026-11-23：「開放給第一次用的人三次AI解析次數」）──
@@ -1245,7 +1252,7 @@ async function geminiCall(request, env, s, geminiBody, spend, hold, trialOnly = 
   // 單一用戶每日上限（防狂刷；扣點呼叫不受限）
   const uk = userDayKey(e);
   const uUsed = parseInt((await env.TAROT_KV.get(uk)) || '0', 10);
-  if (!spend && uUsed >= USER_DAILY_CAP) {
+  if (!spend && uUsed >= USER_DAILY_CAP && !isOwner(env, e)) {
     const bal = (await ledger(env, e, 'credit_get')).bal;
     return json({ error: `你今天的 AI 解牌已達上限（${USER_DAILY_CAP} 次），明天會重置；想立即使用可在設定改用自己的 API Key。/ You've reached today's AI reading limit (${USER_DAILY_CAP}); it resets tomorrow. You can use your own API key to continue now.`, capped: true, userCapped: true, balance: bal }, 429, request);
   }
