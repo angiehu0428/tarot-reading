@@ -169,6 +169,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
   document.querySelectorAll('[data-i18n-title]').forEach(el=>{ el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
   const lb=document.getElementById('lang-btn'); if(lb) lb.textContent=(LANG==='zh'?'EN':'中');
+  if(typeof svcNoticeText==='function') svcNoticeText(); // 服務異常橫幅跟著換語言
   document.title = LANG==='en'
     ? 'Tarot Oracle｜Free Online Tarot Reading with AI Interpretations'
     : '塔羅神諭 Tarot Oracle｜免費線上塔羅占卜・AI 個人化解牌';
@@ -3732,6 +3733,27 @@ async function submitReport(){
     toast(L('送出失敗，請稍後再試','Couldn\'t send, please try again later'));
   }finally{ if(btn) btn.disabled=false; }
 }
+// 服務異常橫幅（Angie 2026-12-02：Gemini 更新當天大塞車）：每個人每次開都看得到、可以按 ✕ 收起（只收這一次）。
+// 恢復後把 SERVICE_NOTICE 改成 null 就撤下
+const SERVICE_NOTICE = {
+  zh: 'Gemini 剛推出新版，全球使用量暴增，AI 解牌可能變慢或暫時失敗；失敗的話請稍後再試，內建牌義解讀不受影響。',
+  en: 'Gemini just released a new version and usage is surging worldwide. AI readings may be slow or fail for now — please try again later. Built-in card meanings still work.',
+};
+function showServiceNotice(){
+  if(!SERVICE_NOTICE || document.getElementById('svc-notice')) return;
+  const d=document.createElement('div'); d.id='svc-notice'; d.setAttribute('role','status');
+  d.style.cssText='position:sticky;top:0;z-index:700;display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:#3a2c5e;color:#f3e7c0;font-size:.85rem;line-height:1.6;border-bottom:1px solid rgba(212,175,55,.5)';
+  const t=document.createElement('div'); t.id='svc-notice-text'; t.style.flex='1';
+  const x=document.createElement('button'); x.id='svc-notice-x'; x.textContent='✕';
+  x.style.cssText='background:none;border:0;color:inherit;font-size:1rem;cursor:pointer;padding:0 4px';
+  x.onclick=()=>d.remove();
+  d.append(t,x); document.body.prepend(d); svcNoticeText();
+}
+function svcNoticeText(){
+  const t=document.getElementById('svc-notice-text'), x=document.getElementById('svc-notice-x');
+  if(!SERVICE_NOTICE || !t) return;
+  t.textContent='⚠️ '+L(SERVICE_NOTICE.zh,SERVICE_NOTICE.en); x.setAttribute('aria-label',L('關閉','Close'));
+}
 // 一次性公告（沒看過的人會看到一次，關閉後不再跳；要發新公告換新的 ANNOUNCE_ID 即可）
 // 注意：App 內瀏覽器（LINE/FB）可能每次清除儲存，這類用戶每次開啟仍會視為「第一次」看到一次
 const ANNOUNCE_ID = '2026-12-02-project-sort';
@@ -3894,6 +3916,9 @@ function toggleAiInfo(){
 // ══════════════════════════════════════════
 const CHANGELOG = [
   { date:'2026-12-02',
+    zh:['Gemini 推出新版當天大塞車：AI 解牌遇到模型忙線或沒回應，會自動換其他模型，不再卡住等很久；塞車期間頁面上方會顯示通知'],
+    en:['Gemini had a rush on its new release day: when a model is busy or doesn\'t respond, AI readings now switch to another model instead of hanging; a notice shows at the top while it lasts'] },
+  { date:'2026-12-02',
     zh:['「專案占卜」頁可以拖拉排序：按住專案左邊的 ⋮⋮ 上下拖（電腦也可以用方向鍵），有同步的話其他裝置跟著同一個順序'],
     en:['Projects can be reordered: hold ⋮⋮ on the left of a project and drag (or use the arrow keys on a computer); synced devices follow the same order'] },
   { date:'2026-12-01',
@@ -3991,6 +4016,7 @@ applyLang();
 applyFontScale(); // 套用使用者選的字級
 go('s-welcome');
 showAnnounce(); // 一次性服務公告
+showServiceNotice(); // 服務異常橫幅（所有人都看得到，不受公告「看過一次」限制）
 // ── 站長回覆：查詢自己回報的站內回覆，未讀的以視窗顯示 ──
 async function checkOwnerReplies(){
   try{
