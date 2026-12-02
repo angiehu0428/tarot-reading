@@ -56,8 +56,12 @@ async function geminiFetch(url, init = {}, timeoutMs = 120000) {
   const headers = new Headers(init.headers);
   headers.set('x-gp-target', String(url));
   headers.set('x-gp-timeout', String(timeoutMs));
-  const res = await stub.fetch('https://gemini-proxy/', { method: init.method || 'GET', headers, body: init.body });
-  return new Response(await res.arrayBuffer(), { status: res.status, statusText: res.statusText, headers: res.headers });
+  try {
+    const res = await stub.fetch('https://gemini-proxy/', { method: init.method || 'GET', headers, body: init.body });
+    return new Response(await res.arrayBuffer(), { status: res.status, statusText: res.statusText, headers: res.headers });
+  } catch (e) { // Worker→中繼這段斷掉也換下一個模型
+    return new Response(JSON.stringify({ error: { code: 503, status: 'UNAVAILABLE', message: 'gemini proxy error' } }), { status: 503, headers: { 'Content-Type': 'application/json' } });
+  }
 }
 
 // 改 worker 時一起改，才能從 /version 確認 Cloudflare 真的部署了新版本

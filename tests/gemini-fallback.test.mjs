@@ -61,3 +61,16 @@ test('美國中繼 DO：收下 x-gp-timeout 當時限、不轉給 Google', async
   const h = new Headers(seen.headers);
   assert.equal(h.get('x-gp-timeout'), null); assert.equal(h.get('x-gp-target'), null); assert.equal(h.get('x-goog-api-key'), 'k');
 });
+
+test('Worker→美國中繼 DO 斷線：換下一個模型', async () => {
+  let n = 0;
+  const ns = { jurisdiction: () => ({ idFromName: (x) => x, get: () => ({ fetch: async () => {
+    n++; if (n === 1) throw new Error('DO reset');
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }), { status: 200 });
+  } }) }) };
+  const r = await worker.fetch(new Request('https://tarot-worker.test/gemini-relay', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://tarot.angiehu.com' },
+    body: JSON.stringify({ key: 'k', body: { contents: [] } }),
+  }), { GEMINI_PROXY: ns });
+  assert.equal(r.status, 200); assert.equal(n, 2);
+});
