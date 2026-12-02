@@ -16,7 +16,10 @@ function todayKey() { return 'count:' + new Date().toISOString().slice(0, 10); }
 // 別名不可靠，這裡固定寫死目前的正式版模型；之後 Google 再棄用，只需改這一個常數。
 // 備援清單：主模型 404（已下架/改名）時依序嘗試，避免單一模型異動就整站中斷。
 const GEMINI_MODEL = 'gemini-3.8-flash';
-const GEMINI_MODEL_FALLBACKS = ['gemini-flash-latest', 'gemini-flash-lite-latest']; // gemini-2.5-* 已下架（2026-08）
+// 2026-12-02 Gemini 4 推出當天主力模型大量 503／吊著不回，lite 系列跟 3.7-flash 還活著 → 備援加長
+const GEMINI_MODEL_FALLBACKS = ['gemini-3.7-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite']; // gemini-2.5-* 已下架（2026-08）
+// 每個模型最多等多久（毫秒）：前面的模型等短一點，忙線就趕快換；最後一個等久一點
+const GEMINI_ATTEMPT_MS = 15000, GEMINI_LAST_ATTEMPT_MS = 60000;
 // Gemini 一律從美國出去：Worker 被排到香港機房時 Google 回 400「User location is not supported」，
 // [placement] 只是建議擋不住。打 Gemini 的請求交給建在 us jurisdiction 的 Durable Object 轉送（硬限制只在美國跑）。
 // 只轉 generativelanguage 的網址，不當任意代理；沒綁定（測試／本機）就直接 fetch。
@@ -28,22 +31,34 @@ export class GeminiProxy {
     if (!target.startsWith(GEMINI_HOST)) return new Response('only Gemini', { status: 400 });
     const headers = new Headers(req.headers);
     for (const h of ['x-gp-target', 'host']) headers.delete(h);
-    return fetch(target, { method: req.method, headers, body: req.body, signal: AbortSignal.timeout(120000) });
+    // 每個模型等多久由呼叫端決定（x-gp-timeout）：模型過載時常「吊著不回」，等太久整個解牌就卡死
+    const ms = Math.min(Math.max(parseInt(req.headers.get('x-gp-timeout') || '', 10) || 120000, 1000), 120000);
+    headers.delete('x-gp-timeout');
+    return timedGeminiFetch(target, { method: req.method, headers, body: req.body }, ms);
+  }
+}
+// 逾時／連線失敗 → 回一個「503 UNAVAILABLE」，讓 shouldTryNextModel 換下一個模型
+async function timedGeminiFetch(url, init, ms) {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(ms) });
+  } catch (e) {
+    return new Response(JSON.stringify({ error: { code: 503, status: 'UNAVAILABLE', message: `timeout or network error after ${ms}ms` } }), { status: 503, headers: { 'Content-Type': 'application/json' } });
   }
 }
 let geminiNs; // 每個請求／排程開頭設一次（同一個部署的綁定都一樣）
-async function geminiFetch(url, init = {}) {
-  if (!geminiNs || !String(url).startsWith(GEMINI_HOST)) return fetch(url, init);
+async function geminiFetch(url, init = {}, timeoutMs = 120000) {
+  if (!geminiNs || !String(url).startsWith(GEMINI_HOST)) return timedGeminiFetch(url, init, timeoutMs);
   const us = geminiNs.jurisdiction('us');
   const stub = us.get(us.idFromName('gemini-us'), { locationHint: 'wnam' });
   const headers = new Headers(init.headers);
   headers.set('x-gp-target', String(url));
+  headers.set('x-gp-timeout', String(timeoutMs));
   const res = await stub.fetch('https://gemini-proxy/', { method: init.method || 'GET', headers, body: init.body });
   return new Response(await res.arrayBuffer(), { status: res.status, statusText: res.statusText, headers: res.headers });
 }
 
 // 改 worker 時一起改，才能從 /version 確認 Cloudflare 真的部署了新版本
-const WORKER_VERSION = '2026.11.23a';
+const WORKER_VERSION = '2026.12.02b';
 
 const ALLOWED_ORIGINS = [
   'https://angiehu0428.github.io',
@@ -1040,14 +1055,15 @@ function shouldTryNextModel(status, data) {
 async function fetchGeminiWithFallback(apiKey, geminiBody) {
   const models = [GEMINI_MODEL, ...GEMINI_MODEL_FALLBACKS];
   let resp, data;
-  for (const model of models) {
+  for (const [i, model] of models.entries()) {
     resp = await geminiFetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify(geminiBody),
-      }
+      },
+      i === models.length - 1 ? GEMINI_LAST_ATTEMPT_MS : GEMINI_ATTEMPT_MS
     );
     data = await resp.json().catch(() => ({}));
     if (!shouldTryNextModel(resp.status, data)) return { resp, data };
