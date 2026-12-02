@@ -669,5 +669,9 @@ test('Google 每個模型都 429（塞車）：/gemini 回 503 upstreamBusy，�
     : orig(url, init);
   const g = await call(e, '/gemini', ASK, tok);
   assert.equal(g.status, 503); assert.equal(g.data.upstreamBusy, true);
+  // 扣點的呼叫（spend）遇到 429：預扣的點數要退回
+  await led(e, PAID, { op: 'credit_add', n: 2, idem: 'test-429' });
+  const s2 = await call(e, '/gemini', { ...ASK, spend: true }, tok);
+  assert.equal(s2.status, 503); assert.equal(await balOf(e, PAID), 2);
   globalThis.fetch = orig;
 });

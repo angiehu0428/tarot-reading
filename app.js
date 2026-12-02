@@ -1707,8 +1707,9 @@ function runAIReading(){
       return;
     }
     const fb=fbRender();
-    if(err && err.noCredits){
-      // 免費次數用完：照一般解牌顯示，跳訂閱視窗問要不要（不要就關掉看下面的解讀）
+    if(err && err.noCredits && err.creditOnly){
+      // 免費次數用完（只限新手體驗／好友帳號）：照一般解牌顯示，跳訂閱視窗問要不要（不要就關掉看下面的解讀）
+      // 已訂閱的人（含站主）點數不足不跳訂閱視窗，走下面的一般錯誤訊息（2026-12-02 Angie 站主被叫去訂閱）
       document.getElementById('interp-main').innerHTML=`${fb}`;
       autoSaveDraw();
       openPaywall();
