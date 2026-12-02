@@ -65,7 +65,7 @@ async function geminiFetch(url, init = {}, timeoutMs = 120000) {
 }
 
 // 改 worker 時一起改，才能從 /version 確認 Cloudflare 真的部署了新版本
-const WORKER_VERSION = '2026.12.02b';
+const WORKER_VERSION = '2026.12.02c';
 
 const ALLOWED_ORIGINS = [
   'https://angiehu0428.github.io',
@@ -1302,6 +1302,11 @@ async function geminiCall(request, env, s, geminiBody, spend, hold, trialOnly = 
   if (resp.ok && !data.error) {
     await env.TAROT_KV.put(dk, String(used + 1), { expirationTtl: 60 * 60 * 24 * 3 });
     await env.TAROT_KV.put(uk, String(uUsed + 1), { expirationTtl: 60 * 60 * 24 * 2 });
+  }
+  // Google 回 429（塞車／請求太多）不要原樣轉給前端：前端把 429 當成「本站每日上限到了」，
+  // 會改扣點重試、點數 0 就跳訂閱視窗（2026-12-02 Angie 站主帳號被叫去訂閱）。一律改成 503「AI 忙線」
+  if (resp.status === 429) {
+    return json({ error: 'AI 現在太忙，請稍後再試一次 / The AI is busy right now — please try again in a moment', upstreamBusy: true }, 503, request);
   }
   return json(data, resp.status, request);
 }

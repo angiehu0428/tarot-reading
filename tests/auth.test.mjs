@@ -658,3 +658,20 @@ test('站主（OWNER_EMAILS）：驗證碼登入就能用 AI、同步，不受�
   await call(e2, '/auth/start', { email: OWNER });
   assert.equal((await call(e2, '/auth/verify', { email: OWNER, code: codeFrom(net2.emails.at(-1)) })).status, 403);
 });
+
+test('Google 每個模型都 429（塞車）：/gemini 回 503 upstreamBusy，不是 429（前端把 429 當本站上限→扣點→跳訂閱）', async () => {
+  const kv = fakeKV(); const net = fakeNet(); const e = env(kv);
+  await seedPaid(kv);
+  const tok = await login(e, net);
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url, init) => String(url).startsWith('https://generativelanguage.googleapis.com/')
+    ? new Response(JSON.stringify({ error: { code: 429, message: 'Resource exhausted' } }), { status: 429 })
+    : orig(url, init);
+  const g = await call(e, '/gemini', ASK, tok);
+  assert.equal(g.status, 503); assert.equal(g.data.upstreamBusy, true);
+  // 扣點的呼叫（spend）遇到 429：預扣的點數要退回
+  await led(e, PAID, { op: 'credit_add', n: 2, idem: 'test-429' });
+  const s2 = await call(e, '/gemini', { ...ASK, spend: true }, tok);
+  assert.equal(s2.status, 503); assert.equal(await balOf(e, PAID), 2);
+  globalThis.fetch = orig;
+});
