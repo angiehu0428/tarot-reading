@@ -3743,10 +3743,7 @@ async function submitReport(){
 }
 // 服務異常橫幅（Angie 2026-12-02：Gemini 更新當天大塞車）：每個人每次開都看得到、可以按 ✕ 收起（只收這一次）。
 // 恢復後把 SERVICE_NOTICE 改成 null 就撤下
-const SERVICE_NOTICE = {
-  zh: 'Gemini 剛推出新版，全球使用量暴增，AI 解牌可能變慢或暫時失敗；失敗的話請稍後再試，內建牌義解讀不受影響。',
-  en: 'Gemini just released a new version and usage is surging worldwide. AI readings may be slow or fail for now — please try again later. Built-in card meanings still work.',
-};
+const SERVICE_NOTICE = null; // 格式：{ zh:'…', en:'…' }
 function showServiceNotice(){
   if(!SERVICE_NOTICE || document.getElementById('svc-notice')) return;
   const d=document.createElement('div'); d.id='svc-notice'; d.setAttribute('role','status');
