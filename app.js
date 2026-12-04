@@ -3771,7 +3771,7 @@ function announceSet(k){ announceSeen=true; try{ localStorage.setItem(k,'1'); }c
 function showAnnounce(){
   if(!ANNOUNCE_ID) return; // 沒有進行中的公告
   if(isFirstVisit()) return; // 第一次來的人：首頁有新手教學卡，先別再疊一則「更新公告」
-  if(window.__trFriendLink) return; // 點好友碼連結進來的新朋友：先別用「八件更新」蓋住兌換畫面（下次來再看）
+  if(window.__trFriendLink || new URLSearchParams(location.search).get('friend')) return; // 點好友碼連結進來的新朋友：先別用「八件更新」蓋住兌換畫面（下次來再看）
   if(new Date() >= ANNOUNCE_EXPIRES) return; // 公告已過期
   if(announceGet('tr_announce_'+ANNOUNCE_ID)) return;
   const m=document.getElementById('announce-modal'); if(!m) return;
