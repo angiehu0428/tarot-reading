@@ -3774,7 +3774,9 @@ function showAnnounce(){
   if(window.__trFriendLink) return; // 點好友碼連結進來的新朋友：先別用「八件更新」蓋住兌換畫面（下次來再看）
   if(new Date() >= ANNOUNCE_EXPIRES) return; // 公告已過期
   if(announceGet('tr_announce_'+ANNOUNCE_ID)) return;
-  const m=document.getElementById('announce-modal'); if(m) m.classList.add('on');
+  const m=document.getElementById('announce-modal'); if(!m) return;
+  announceSet('tr_announce_'+ANNOUNCE_ID); // 一跳出來就記住看過：沒按關閉就重新整理或離開，也不會再跳
+  m.classList.add('on');
 }
 function closeAnnounce(){
   if(ANNOUNCE_ID) announceSet('tr_announce_'+ANNOUNCE_ID);
