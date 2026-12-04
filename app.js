@@ -188,6 +188,7 @@ function onLangChange(){
   if(typeof updateGuideSteps==='function') updateGuideSteps(cur.id);
   if(typeof updateApiStatus==='function' && document.getElementById('settings-modal').classList.contains('on')) updateApiStatus();
   if(typeof renderFontBtns==='function') renderFontBtns(getFontLevel()); // 字級按鈕標籤隨語言更新
+  if(typeof renderBrightBtns==='function') renderBrightBtns(getBrightLevel()); // 亮度按鈕標籤隨語言更新
 }
 
 Object.assign(T, {
@@ -269,6 +270,8 @@ Object.assign(T, {
   'help.contact.ph':{zh:'（選填）想收到回覆就留 email 或 IG',en:'(optional) Leave email or IG if you\'d like a reply'},
   'help.submit':{zh:'送出',en:'Send'},
   'set.font.head':{zh:'✦ 字級大小（看不清楚可調大）',en:'✦ Text size (make it bigger if hard to read)'},
+  'set.bright.head':{zh:'✦ 文字亮度（字太暗可調亮）',en:'✦ Text brightness (brighten if text looks dim)'},
+  'bright.lv0':{zh:'標準',en:'Normal'},'bright.lv1':{zh:'亮',en:'Bright'},'bright.lv2':{zh:'最亮',en:'Brightest'},
   'font.lv0':{zh:'標準',en:'Normal'},'font.lv1':{zh:'大',en:'Large'},'font.lv2':{zh:'特大',en:'X-Large'},'font.lv3':{zh:'超大',en:'XX-Large'},
   'font.btn.title':{zh:'字級大小（點我放大）',en:'Text size (tap to enlarge)'},
   'ann.title':{zh:'✦ 新功能：專案拖拉排序、免費試 3 次 AI 🔮',en:'✦ New: Reorder Projects, 3 Free AI Readings 🔮'},
@@ -3678,6 +3681,23 @@ function renderFontBtns(lvl){
     return `<button onclick="setFontLevel(${i})" style="padding:6px 13px;border-radius:8px;cursor:pointer;line-height:1.2;font-size:${sample[i]}px;border:1px solid ${on?'var(--gold)':'rgba(212,175,55,.3)'};background:${on?'rgba(212,175,55,.18)':'transparent'};color:${on?'var(--gold)':'var(--muted)'};transition:all .2s">${t('font.lv'+i)}</button>`;
   }).join('');
 }
+// ── 文字亮度（無障礙）：html 加 data-bright，CSS 把偏暗的灰紫、半透明金字調亮；記住選擇 ──
+const BRIGHT_LEVELS=3;
+function getBrightLevel(){ let l=0; try{ l=parseInt(localStorage.getItem('tr_bright')||'0',10); }catch(e){} return (isNaN(l)||l<0||l>=BRIGHT_LEVELS)?0:l; }
+function applyBright(){
+  const lvl=getBrightLevel();
+  if(lvl) document.documentElement.setAttribute('data-bright',String(lvl)); else document.documentElement.removeAttribute('data-bright');
+  renderBrightBtns(lvl);
+}
+function setBrightLevel(lvl){ try{ localStorage.setItem('tr_bright',String(lvl)); }catch(e){} applyBright(); }
+function renderBrightBtns(lvl){
+  const wrap=document.getElementById('bright-btns'); if(!wrap) return;
+  const sample=['var(--muted)','#d8d2e6','#fff'];
+  wrap.innerHTML=Array.from({length:BRIGHT_LEVELS},(_,i)=>{
+    const on=i===lvl;
+    return `<button onclick="setBrightLevel(${i})" style="padding:6px 13px;border-radius:8px;cursor:pointer;line-height:1.2;font-size:15px;border:1px solid ${on?'var(--gold)':'rgba(212,175,55,.3)'};background:${on?'rgba(212,175,55,.18)':'transparent'};color:${on?'var(--gold)':sample[i]};transition:all .2s">${t('bright.lv'+i)}</button>`;
+  }).join('');
+}
 // ── 說明與回報中心：FAQ + 問題回報 / 功能許願表單（送到後端，不露 email）──
 let reportCtx='', reportType='issue';
 const FAQ = [
@@ -4027,6 +4047,7 @@ function showChangelog(){
 })();
 applyLang();
 applyFontScale(); // 套用使用者選的字級
+applyBright(); // 套用使用者選的文字亮度
 go('s-welcome');
 showAnnounce(); // 一次性服務公告
 showServiceNotice(); // 服務異常橫幅（所有人都看得到，不受公告「看過一次」限制）
