@@ -274,8 +274,8 @@ Object.assign(T, {
   'bright.lv0':{zh:'標準',en:'Normal'},'bright.lv1':{zh:'亮',en:'Bright'},'bright.lv2':{zh:'最亮',en:'Brightest'},
   'font.lv0':{zh:'標準',en:'Normal'},'font.lv1':{zh:'大',en:'Large'},'font.lv2':{zh:'特大',en:'X-Large'},'font.lv3':{zh:'超大',en:'XX-Large'},
   'font.btn.title':{zh:'字級大小（點我放大）',en:'Text size (tap to enlarge)'},
-  'ann.title':{zh:'✦ 新功能：文字亮度可調、專案拖拉排序 🔮',en:'✦ New: Text Brightness, Reorder Projects 🔮'},
-  'ann.body':{zh:'🙏 <strong style="color:var(--gold)">這陣子更新了十四件事：</strong><br><br><strong>✦ 新 文字亮度可調</strong><br>覺得字太暗看不清楚？到「⚙ 設定」最上面，「字級大小」下面選「亮」或「最亮」，灰色的小字和金色字都會變亮，選了會記住 ✦<br><br><strong>✦ 修正 AI 塞車時誤跳訂閱視窗</strong><br>Gemini 塞車那陣子，已訂閱的人解牌失敗時可能被誤跳「免費的 AI 解讀用完了」；現在會直接說「AI 現在太忙，請稍後再試」，也會自動換其他模型再試 ✦<br><br><strong>✦ 新 專案可以拖拉排序</strong><br>「專案占卜」頁每個專案左邊多了 ⋮⋮，按住上下拖就能排順序，常看的放最上面；有登入同步的話，別的裝置也會照這個順序 ✦<br><br><strong>✦ 新 免費試 3 次 AI 解讀</strong><br>第一次來、還沒訂閱過的，到「設定」填 Email、貼上信裡的驗證碼，就送你 3 次 AI 解讀（解牌、追問每次用 1 次），不用付錢 ✦<br><br><strong>✦ 新 新手教學</strong><br>首頁「📖 第一次玩？看教學」三步講完怎麼占卜，還能「帶我走一次」；解讀頁多了「看不懂？怎麼看這一頁」，講清楚位置、正位逆位、先看哪裡 ✦<br><br><strong>✦ 新 好友碼</strong><br>拿到朋友給的好友碼，到「設定」按「🎁 有好友碼？」就能免費用 AI 解讀 ✦<br><br><strong>✦ 新「複製牌（不含解讀）」</strong><br>只複製問題、牌陣和抽到的每一張牌（都標正位或逆位），不含解讀。解讀頁牌面下方、占卜記錄每一筆、專案裡每一筆點開後都有 ✦<br><br><strong>✦ 新 專案裡可以繼續追問</strong><br>專案裡每一筆會寫還可以追問幾次，點開能看之前的追問，按「繼續追問」接著問；事後加入專案的也一樣 ✦<br><br><strong>① 單獨占卜可以事後「加入專案」</strong><br>占完才想到要歸到某個專案也可以：在解讀頁最下面或「占卜記錄」按「加入專案」，選一個專案或當場開新的。牌、解讀和追問原樣放進去，不用重抽；之後在那個專案占卜，AI 會參考這一筆。放錯了，進專案按那一筆右上角的「移出專案」就好，占卜本身還留在占卜記錄 ✦<br><br><strong>② 上方多了「⌂ 首頁」</strong><br>看完長長的解讀不用滑到最底，左上角一按就回首頁 ✦<br><br><strong>③ 追問失敗可以「重送」</strong><br>AI 出錯或連線斷掉時，錯誤訊息下面有一顆「↻ 重送」，按了就用同一句再問一次，不用複製貼上（失敗的那次照樣不扣次數）✦<br><br><strong>④ 「複製牌＋解讀」</strong><br>整體解讀下面和頁面最底下都有，一次複製問題、抽到的牌、整體解讀和所有追問；每則追問回答也可以單獨複製 ✦<br><br><strong>⑤ 單牌解析更對題</strong><br>問公司、上班、離職這類職場問題，主題判斷比以前準，單牌解析多半會聚焦在「事業」的牌義，比較不會被當成感情題 ✦<br><br><strong>⑥ 訂閱改用 Email 驗證碼登入</strong><br>解鎖 AI 解牌要輸入信箱收到的 6 位數驗證碼，別人光知道你的 Email 用不了你的額度（剛付款完自動回到本站的不用輸入）。同一台裝置驗證一次，通常半年內不用再驗；清除瀏覽器資料後要再驗一次 ✦<br><br>💬 有任何問題都歡迎隨時回報 🙏',en:'🙏 <strong style="color:var(--gold)">Fourteen recent updates:</strong><br><br><strong>✦ New: Text brightness</strong><br>Text looks too dim? Open ⚙ Settings and, under Text size, pick Bright or Brightest — the grey and gold text gets brighter, and your choice is remembered ✦<br><br><strong>✦ Fixed: wrong subscribe prompt when the AI was overloaded</strong><br>During the Gemini rush, subscribers whose reading failed could wrongly see "free AI readings used up"; it now says the AI is busy and to try again shortly, and switches to another model automatically ✦<br><br><strong>✦ New: Reorder projects</strong><br>On the Projects page, hold ⋮⋮ on the left of a project and drag it up or down to put the ones you check most at the top; if you sync, your other devices follow the same order ✦<br><br><strong>✦ New: 3 free AI readings</strong><br>New here and never subscribed? Open Settings, enter your email and paste the code we send you to get 3 AI readings free (each reading or follow-up uses 1) ✦<br><br><strong>✦ New: Beginner guide</strong><br>"📖 New to tarot?" on the home page explains a reading in three steps, with "Walk me through it"; the reading page now has "Not sure what you\'re looking at?" covering positions, upright/reversed and where to start ✦<br><br><strong>✦ New: Friend codes</strong><br>Got a friend code? Settings → "🎁 Have a friend code?" for free AI readings ✦<br><br><strong>New: Copy cards only</strong><br>Copies just your question, the spread and every card drawn (each marked upright or reversed), without the reading. It is under the cards on the reading page, on every History entry, and on every project entry once opened ✦<br><br><strong>New: follow-ups inside projects</strong><br>Each project entry says how many follow-ups are left; open it to see earlier follow-ups and tap "Continue asking" to carry on — readings added to a project later too ✦<br><br><strong>1. Add a reading to a project afterwards</strong><br>Did a reading on its own and want it in a project after all? Tap "Add to Project" at the bottom of the reading or in History, then pick a project or start a new one. The cards, reading and follow-ups move in as they are — no redraw — and later readings in that project take it into account. Wrong project? Open it and tap "Remove" on that entry; the reading itself stays in History ✦<br><br><strong>2. "⌂ Home" at the top</strong><br>No more scrolling to the bottom of a long reading: the top-left button takes you straight home ✦<br><br><strong>3. Resend a failed follow-up</strong><br>If the AI errors or the connection drops, the error message now has a "↻ Resend" button that asks the same question again — no copy and paste (failed attempts still don\'t count) ✦<br><br><strong>4. Copy cards + reading</strong><br>Under the overall reading and at the bottom of the page: copies your question, the cards, the overall reading and every follow-up in one go. Each follow-up answer can also be copied on its own ✦<br><br><strong>5. Card-by-card meanings stay on topic</strong><br>Workplace questions (a company, a job, resigning) are recognised better, so the card-by-card reading usually focuses on the "career" meanings rather than treating them as love questions ✦<br><br><strong>6. Subscribers sign in with an emailed code</strong><br>Unlocking AI readings now needs the 6-digit code sent to your inbox, so knowing your email is not enough to use your quota (no code needed when you return straight from checkout). Verify once per device and you usually stay signed in for about 6 months; clearing your browser data means verifying again ✦<br><br>💬 Reports and feature wishes are always welcome 🙏'},
+  'ann.title':{zh:'✦ 新功能：AI 會看時間點、讀牌面顏色 🔮',en:'✦ New: AI Reads Timing and Card Colours 🔮'},
+  'ann.body':{zh:'🙏 <strong style="color:var(--gold)">這陣子更新了十六件事：</strong><br><br><strong>✦ 新 AI 會估「什麼時候」</strong><br>問題在問什麼時候、多久會發生，AI 會看花色、數字和牌的快慢估一個時間範圍，並說是從哪幾張牌看出來的；追問「時間點大概什麼時候」也一樣 ✦<br><br><strong>✦ 新 AI 會讀牌面背景顏色</strong><br>黃、藍、灰、黑四種背景各有氣氛，AI 解牌時會把它當成輔助線索 ✦<br><br><strong>✦ 新 文字亮度可調</strong><br>覺得字太暗看不清楚？到「⚙ 設定」最上面，「字級大小」下面選「亮」或「最亮」，灰色的小字和金色字都會變亮，選了會記住 ✦<br><br><strong>✦ 修正 AI 塞車時誤跳訂閱視窗</strong><br>Gemini 塞車那陣子，已訂閱的人解牌失敗時可能被誤跳「免費的 AI 解讀用完了」；現在會直接說「AI 現在太忙，請稍後再試」，也會自動換其他模型再試 ✦<br><br><strong>✦ 新 專案可以拖拉排序</strong><br>「專案占卜」頁每個專案左邊多了 ⋮⋮，按住上下拖就能排順序，常看的放最上面；有登入同步的話，別的裝置也會照這個順序 ✦<br><br><strong>✦ 新 免費試 3 次 AI 解讀</strong><br>第一次來、還沒訂閱過的，到「設定」填 Email、貼上信裡的驗證碼，就送你 3 次 AI 解讀（解牌、追問每次用 1 次），不用付錢 ✦<br><br><strong>✦ 新 新手教學</strong><br>首頁「📖 第一次玩？看教學」三步講完怎麼占卜，還能「帶我走一次」；解讀頁多了「看不懂？怎麼看這一頁」，講清楚位置、正位逆位、先看哪裡 ✦<br><br><strong>✦ 新 好友碼</strong><br>拿到朋友給的好友碼，到「設定」按「🎁 有好友碼？」就能免費用 AI 解讀 ✦<br><br><strong>✦ 新「複製牌（不含解讀）」</strong><br>只複製問題、牌陣和抽到的每一張牌（都標正位或逆位），不含解讀。解讀頁牌面下方、占卜記錄每一筆、專案裡每一筆點開後都有 ✦<br><br><strong>✦ 新 專案裡可以繼續追問</strong><br>專案裡每一筆會寫還可以追問幾次，點開能看之前的追問，按「繼續追問」接著問；事後加入專案的也一樣 ✦<br><br><strong>① 單獨占卜可以事後「加入專案」</strong><br>占完才想到要歸到某個專案也可以：在解讀頁最下面或「占卜記錄」按「加入專案」，選一個專案或當場開新的。牌、解讀和追問原樣放進去，不用重抽；之後在那個專案占卜，AI 會參考這一筆。放錯了，進專案按那一筆右上角的「移出專案」就好，占卜本身還留在占卜記錄 ✦<br><br><strong>② 上方多了「⌂ 首頁」</strong><br>看完長長的解讀不用滑到最底，左上角一按就回首頁 ✦<br><br><strong>③ 追問失敗可以「重送」</strong><br>AI 出錯或連線斷掉時，錯誤訊息下面有一顆「↻ 重送」，按了就用同一句再問一次，不用複製貼上（失敗的那次照樣不扣次數）✦<br><br><strong>④ 「複製牌＋解讀」</strong><br>整體解讀下面和頁面最底下都有，一次複製問題、抽到的牌、整體解讀和所有追問；每則追問回答也可以單獨複製 ✦<br><br><strong>⑤ 單牌解析更對題</strong><br>問公司、上班、離職這類職場問題，主題判斷比以前準，單牌解析多半會聚焦在「事業」的牌義，比較不會被當成感情題 ✦<br><br><strong>⑥ 訂閱改用 Email 驗證碼登入</strong><br>解鎖 AI 解牌要輸入信箱收到的 6 位數驗證碼，別人光知道你的 Email 用不了你的額度（剛付款完自動回到本站的不用輸入）。同一台裝置驗證一次，通常半年內不用再驗；清除瀏覽器資料後要再驗一次 ✦<br><br>💬 有任何問題都歡迎隨時回報 🙏',en:'🙏 <strong style="color:var(--gold)">Sixteen recent updates:</strong><br><br><strong>✦ New: AI estimates timing</strong><br>Ask when or how long, and the AI estimates a time range from the suits, numbers and pace of your cards, naming the cards it read it from; follow-ups like "Roughly when?" work too ✦<br><br><strong>✦ New: AI reads card background colours</strong><br>Yellow, blue, grey and black backgrounds each carry a mood, and the AI now uses them as a supporting clue ✦<br><br><strong>✦ New: Text brightness</strong><br>Text looks too dim? Open ⚙ Settings and, under Text size, pick Bright or Brightest — the grey and gold text gets brighter, and your choice is remembered ✦<br><br><strong>✦ Fixed: wrong subscribe prompt when the AI was overloaded</strong><br>During the Gemini rush, subscribers whose reading failed could wrongly see "free AI readings used up"; it now says the AI is busy and to try again shortly, and switches to another model automatically ✦<br><br><strong>✦ New: Reorder projects</strong><br>On the Projects page, hold ⋮⋮ on the left of a project and drag it up or down to put the ones you check most at the top; if you sync, your other devices follow the same order ✦<br><br><strong>✦ New: 3 free AI readings</strong><br>New here and never subscribed? Open Settings, enter your email and paste the code we send you to get 3 AI readings free (each reading or follow-up uses 1) ✦<br><br><strong>✦ New: Beginner guide</strong><br>"📖 New to tarot?" on the home page explains a reading in three steps, with "Walk me through it"; the reading page now has "Not sure what you\'re looking at?" covering positions, upright/reversed and where to start ✦<br><br><strong>✦ New: Friend codes</strong><br>Got a friend code? Settings → "🎁 Have a friend code?" for free AI readings ✦<br><br><strong>New: Copy cards only</strong><br>Copies just your question, the spread and every card drawn (each marked upright or reversed), without the reading. It is under the cards on the reading page, on every History entry, and on every project entry once opened ✦<br><br><strong>New: follow-ups inside projects</strong><br>Each project entry says how many follow-ups are left; open it to see earlier follow-ups and tap "Continue asking" to carry on — readings added to a project later too ✦<br><br><strong>1. Add a reading to a project afterwards</strong><br>Did a reading on its own and want it in a project after all? Tap "Add to Project" at the bottom of the reading or in History, then pick a project or start a new one. The cards, reading and follow-ups move in as they are — no redraw — and later readings in that project take it into account. Wrong project? Open it and tap "Remove" on that entry; the reading itself stays in History ✦<br><br><strong>2. "⌂ Home" at the top</strong><br>No more scrolling to the bottom of a long reading: the top-left button takes you straight home ✦<br><br><strong>3. Resend a failed follow-up</strong><br>If the AI errors or the connection drops, the error message now has a "↻ Resend" button that asks the same question again — no copy and paste (failed attempts still don\'t count) ✦<br><br><strong>4. Copy cards + reading</strong><br>Under the overall reading and at the bottom of the page: copies your question, the cards, the overall reading and every follow-up in one go. Each follow-up answer can also be copied on its own ✦<br><br><strong>5. Card-by-card meanings stay on topic</strong><br>Workplace questions (a company, a job, resigning) are recognised better, so the card-by-card reading usually focuses on the "career" meanings rather than treating them as love questions ✦<br><br><strong>6. Subscribers sign in with an emailed code</strong><br>Unlocking AI readings now needs the 6-digit code sent to your inbox, so knowing your email is not enough to use your quota (no code needed when you return straight from checkout). Verify once per device and you usually stay signed in for about 6 months; clearing your browser data means verifying again ✦<br><br>💬 Reports and feature wishes are always welcome 🙏'},
   'ann.feedback':{zh:'有問題或想許願新功能？點此回報 →',en:'Found a bug or have a feature wish? Tell us →'},
   'ann.ok':{zh:'我知道了',en:'Got it'},
   'pw.title':{zh:'✦ 免費的 AI 解讀用完了',en:'✦ Your free AI readings are used up'},
@@ -2059,8 +2059,8 @@ async function callGemini(key, proxyEmail=null){
   const cardLines=S.picked.map((di,i)=>{
     const {cid,rev}=S.deck[di];
     return en
-      ? `  ${S.pos[i]}: ${cardName(cid)}${rev?' (reversed)':' (upright)'}\n  Keywords: ${cardKw(cid,rev).join(', ')}\n  Meaning: ${cardMeaning(cid,rev)}`
-      : `  ${S.pos[i]}：${cardName(cid)}（${rev?'逆位':'正位'}）\n  關鍵字：${cardKw(cid,rev).join('、')}\n  牌義：${cardMeaning(cid,rev)}`;
+      ? `  ${S.pos[i]}: ${cardName(cid)}${rev?' (reversed)':' (upright)'}${cardBg(cid)?' | background: '+cardBgLabel(cid,true):''}\n  Keywords: ${cardKw(cid,rev).join(', ')}\n  Meaning: ${cardMeaning(cid,rev)}`
+      : `  ${S.pos[i]}：${cardName(cid)}（${rev?'逆位':'正位'}）${cardBg(cid)?'｜背景：'+cardBgLabel(cid,false):''}\n  關鍵字：${cardKw(cid,rev).join('、')}\n  牌義：${cardMeaning(cid,rev)}`;
   }).join('\n\n');
 
   const proj = getActiveProject();
@@ -2086,7 +2086,7 @@ async function callGemini(key, proxyEmail=null){
     const cards = S.picked.map((di,i)=>{
       const {cid,rev}=S.deck[di];
       const lore=loreOf(cid);
-      return {name:cardName(cid), rev, kw:cardKw(cid,rev), m:cardMeaning(cid,rev), elem:lore.elem, astro:lore.astro, num:cid};
+      return {name:cardName(cid), rev, kw:cardKw(cid,rev), m:cardMeaning(cid,rev), elem:lore.elem, astro:lore.astro, num:cid, bg:cardBgLabel(cid,en)};
     });
     const revCount = cards.filter(c=>c.rev).length;
     const uprightCount = 5 - revCount;
@@ -2094,8 +2094,8 @@ async function callGemini(key, proxyEmail=null){
     cards.forEach(c=>{ elemCount[c.elem]=(elemCount[c.elem]||0)+1; });
     const elemSummary = Object.entries(elemCount).sort((a,b)=>b[1]-a[1]).map(([e,n])=>`${e}×${n}`).join(SEP());
     const cardDescs = cards.map((c,i)=> en
-      ? `  Card ${i+1}: ${c.name} (${c.rev?'reversed':'upright'}) | element: ${c.elem} | keywords: ${c.kw.join(', ')} | meaning: ${c.m}`
-      : `  牌${i+1}：${c.name}（${c.rev?'逆位':'正位'}）｜元素：${c.elem}｜關鍵字：${c.kw.join('、')}｜牌義：${c.m}`).join('\n');
+      ? `  Card ${i+1}: ${c.name} (${c.rev?'reversed':'upright'}) | element: ${c.elem}${c.bg?' | background: '+c.bg:''} | keywords: ${c.kw.join(', ')} | meaning: ${c.m}`
+      : `  牌${i+1}：${c.name}（${c.rev?'逆位':'正位'}）｜元素：${c.elem}${c.bg?'｜背景：'+c.bg:''}｜關鍵字：${c.kw.join('、')}｜牌義：${c.m}`).join('\n');
     const revCnt = cards.filter(c=>c.rev).length;
     const uprCnt = 5 - revCnt;
     let keyCards, supCards;
@@ -2133,6 +2133,10 @@ Para 2: Bring in the supporting cards — how outer environment, other people, o
 Para 3: From the elemental angle — what does the "${elemSummary}" distribution reveal? What does an over-abundant element trend toward, and what does a lacking element suggest is needed?
 Para 4: Integrate everything into concrete advice, warm and empowering.${proj && proj.readings.length ? '\nAlso weave in the past records to point out how this theme is developing.' : ''}
 
+${BG_GUIDE(en)}
+
+${TIMING_GUIDE(en)}
+
 About 350-450 words. Begin the essay directly; no self-introduction.` : `【重要指令】你必須全程使用繁體中文回覆，禁止使用任何英文或其他語言。禁止使用 markdown 符號（*、**、#、-、•）。只能輸出純文字段落。
 
 你是一位精通無視論塔羅解牌法的占卜師。無視論核心：忽略牌陣位置，以「重點牌」定大局方向，以「輔助牌」補充細節，最終融會貫通圍繞問題給出整體解讀。${projectCtx}
@@ -2159,6 +2163,10 @@ ${refCtx}
 第三段：從元素能量角度切入——「${elemSummary}」的分佈透露什麼訊息？過盛的元素代表什麼趨勢，欠缺的元素暗示什麼需要補充？
 第四段：整合所有訊息給出具體建議，語氣溫暖有力，讓問卜者感到被理解且有所啟發。${proj && proj.readings.length ? '\n同時結合過去紀錄，指出此主題的發展脈絡。' : ''}
 
+${BG_GUIDE(en)}
+
+${TIMING_GUIDE(en)}
+
 約 500-600 字。請直接開始寫文章，不需要自我介紹。`;
   } else {
     prompt = en ? `[IMPORTANT] Respond entirely in English. Do NOT use any markdown symbols (*, **, #, -, •). Output plain text paragraphs only.
@@ -2179,6 +2187,10 @@ Para 1: Survey the overall energy — the core of this question and the present 
 Para 2: Go deeper — the upright/reversed contrast, the flow of energy, the hidden influences, and how they jointly answer "${S.q}".${proj && proj.readings.length ? '\nWeave in the past records to show how this theme is developing and shifting.' : ''}
 Para 3: Integrate everything into concrete advice, warm and empowering.
 
+${BG_GUIDE(en)}
+
+${TIMING_GUIDE(en)}
+
 About 300-400 words. Begin directly; no self-introduction.` : `【重要指令】你必須全程使用繁體中文回覆，禁止使用任何英文或其他語言。禁止使用 markdown 符號（*、**、#、-、•）。只能輸出純文字段落。
 
 你是一位具有深厚塔羅知識與靈性智慧的占卜師。${projectCtx}
@@ -2197,6 +2209,10 @@ ${refCtx}
 第一段：綜觀牌組整體能量，點出此問題的核心本質與現況，牌與牌之間的呼應在說什麼？
 第二段：深入分析——正逆位的對比、能量的流動、潛在的影響因素，如何共同回應「${S.q}」這個問題？${proj && proj.readings.length ? '\n結合過去占卜紀錄，指出此主題的發展脈絡與轉變。' : ''}
 第三段：整合所有訊息給出具體建議，語氣溫暖有力，讓問卜者感到被理解且有所啟發。
+
+${BG_GUIDE(en)}
+
+${TIMING_GUIDE(en)}
 
 約 400-500 字。請直接開始寫文章，不需要自我介紹。`;
   }
@@ -2281,6 +2297,46 @@ async function fetchRetry(doFetch, tries=3){
 }
 
 // ── OpenAI 支援：自備 sk- 開頭的 Key 時改走 OpenAI ──
+// 牌面背景顏色（網站用的 RWS 牌面逐張看過；顏色混雜、看不出主色的不列）2026-12-09
+const CARD_BG_IDS = {
+  yellow:[0,1,3,7,8,24,25,44,56,72,73,74,75,76,77],
+  blue:[10,17,18,20,21,26,27,28,29,30,31,32,33,34,35,38,39,45,48,54,60,61,62,63],
+  grey:[5,12,22,23,36,40,42,46,47,50,51,52,53,55,57,64,65,66,67,69,70,71],
+  black:[15,16,58,59,68]
+};
+function cardBg(cid){ for(const k in CARD_BG_IDS) if(CARD_BG_IDS[k].includes(cid)) return k; return ''; }
+function cardBgLabel(cid,en){ const k=cardBg(cid); if(!k) return ''; return en ? k : {yellow:'黃',blue:'藍',grey:'灰',black:'黑'}[k]; }
+function BG_GUIDE(en){ return en
+  ? `[Card background colours, a supporting clue]
+Some cards are marked with their background colour. Use it only as a light extra hint, never above the card's own meaning. Mention it at most once or twice, where it helps.
+Yellow: joy, confidence, clear thinking, wanting to act, progress and new chances.
+Blue: deep feelings, reflecting on things, following intuition, emotional closeness, a need for patience and calm before acting.
+Grey: holding feelings back, confusion, hesitation, a relationship with no clear label, delays and things not yet formed.
+Black: hidden fear or grief, secrets, keeping plans private, unspoken issues, endings, big changes, something going on under the surface.
+If several cards share a colour, that mood is stronger in this reading.`
+  : `【牌面背景顏色（輔助線索）】
+有些牌後面標了背景顏色。它只是輔助，不能蓋過牌本身的意思；整篇最多提一兩次，用在有幫助的地方。
+黃：開心、有自信、想得清楚、想行動、有進展和新機會。
+藍：感情深、在沉澱思考、跟著直覺走、情感交流，需要耐心和冷靜再行動。
+灰：感情放在心裡、搞不清楚、猶豫、關係沒有名分、事情延後或還沒成形。
+黑：壓著的害怕或難過、秘密、計畫不想讓人知道、沒說出口的問題、結束、大轉變、檯面下有事在發生。
+好幾張牌同一個顏色，這次占卜就特別有那個氣氛。`; }
+// 問「什麼時候／多久」時給 AI 的時間點判讀規則（2026-12-09 Angie 提供的教學整理，用我們自己的話寫）
+function TIMING_GUIDE(en){ return en
+  ? `[If the question asks about timing]
+Only when the question asks when or how long (when, how soon, which month, this year or not...), estimate a time range with these rules. If the question is not about timing, do not bring timing up.
+1. The suit sets the unit: Wands = days (fastest), Swords = weeks, Cups = months, Pentacles = years (slowest).
+2. The number sets how many: Ace = 1, Two to Ten by their number (Three of Cups is about 3 months, Five of Wands about 5 days). Court cards have no number, so read their pace: Pages and Knights move fast (Knight of Swords and Knight of Wands fastest), the Knight of Pentacles is the slowest card of all; Queens and Kings are steady and stretch things out.
+3. Major Arcana set the pace and can lend their number: cards of action (The Magician, The Chariot, Wheel of Fortune, The Star, The Sun) mean things start soon; cards of pause (The Hanged Man, The Hermit, Temperance, The Moon, The High Priestess) mean waiting and delay. The card's number can guide the count (The Hermit is 9, so about 9 months).
+4. Read the cards together: fast cards say when it starts, slow cards say how long it takes to settle. When the units differ, lean on the slower suit and give a range (Page of Swords with King of Cups: news within weeks, settled in about a year). A number that appears more than once weighs more. Reversed cards and pause cards push the range later.
+5. Give a range (for example 1 to 3 months) and name the cards it comes from. Say timing is a trend that can shift with the querent's choices, never a promise.`
+  : `【問題在問時間點時】
+只有問題在問「什麼時候、多久、幾月、今年會不會」這類時間，才用下面的方法估一個時間範圍；問題沒問時間，就不要硬給時間。
+1. 花色決定單位：權杖＝天（最快）、寶劍＝週、聖杯＝月、錢幣＝年（最慢）。
+2. 數字決定多少：王牌＝1，二到十照牌上數字（聖杯三約 3 個月、權杖五約 5 天）。宮廷牌沒有數字，看速度：侍從、騎士偏快（寶劍騎士、權杖騎士最快），錢幣騎士是所有牌裡最慢的；皇后、國王比較穩，會把時間拉長。
+3. 大牌看節奏，也可以借用編號：帶來行動的牌（魔術師、戰車、命運之輪、星星、太陽）表示很快會開始；帶來停頓的牌（吊人、隱士、節制、月亮、女祭司）表示要等、會延後。編號可當數字參考（隱士是 9，約 9 個月）。
+4. 幾張牌一起看：快的牌說「什麼時候開始」，慢的牌說「要多久才成形」。單位不同時，以較慢的花色為主並給範圍（寶劍侍從＋聖杯國王：幾週內有消息，約一年成形）。同一個數字出現兩次以上，這個數字更有份量。逆位和停頓的牌會把時間往後推。
+5. 給一個範圍（例如 1 到 3 個月），並說是從哪幾張牌看出來的。提醒時間是趨勢，會隨當事人的選擇改變，不要說成保證。`; }
 function AI_SYS_TEXT(){ return LANG==='en'
   ? 'Respond only in English. Never use any markdown syntax (no *, **, #, -, • symbols). Output plain text paragraphs only. Do not assume the gender of the querent or of anyone in their situation; avoid gendered pronouns — use "they/them" or "this person" instead of he/she.'
   : '你只能用繁體中文回覆。絕對不能使用任何 markdown 語法（不能用 *、**、#、-、• 等符號）。只能輸出純文字段落。不要預設提問者或對方的性別；避免使用「她」「妳」等帶性別的代名詞，一律改用中性的「他」，或視情況用「對方」「這個人」。請不要使用「TA」這種寫法。'; }
@@ -2913,9 +2969,11 @@ async function sendChat(resendText){
   msgsEl.appendChild(loadingEl);
   msgsEl.scrollTop=msgsEl.scrollHeight;
   try{
+    let chatCards='';
+    try{ chatCards=(S.picked||[]).map((di,i)=>{ const {cid,rev}=S.deck[di]; return LANG==='en' ? `${S.pos&&S.pos[i]?S.pos[i]+' ':''}${cardName(cid)}${rev?' (reversed)':' (upright)'}${cardBg(cid)?' [background: '+cardBgLabel(cid,true)+']':''}` : `${S.pos&&S.pos[i]?S.pos[i]+' ':''}${cardName(cid)}（${rev?'逆位':'正位'}${cardBg(cid)?'，背景'+cardBgLabel(cid,false):''}）`; }).join(LANG==='en'?', ':'、'); }catch(e){ chatCards=''; }
     const context=LANG==='en'
-      ? `You are a tarot reader. Here is the reading just given:\nQuestion: "${S.q}"\nReading: ${S.lastInterpText}\n\nAnswer the querent's follow-up based on this reading. Your answer must be complete and not cut off. Respond entirely in English, no markdown symbols, plain text paragraphs only. Do not assume anyone's gender; avoid gendered pronouns — use "they/them" or "this person".`
-      : `你是一位精通塔羅的占卜師。以下是剛才的占卜結果：\n問題：「${S.q}」\n解讀：${S.lastInterpText}\n\n請根據以上解讀回答問卜者的追問。回答必須完整，不能中途停止。全程用繁體中文，禁止使用 markdown 符號，輸出純文字段落。不要預設任何人的性別，避免使用「她」「妳」等帶性別代名詞，一律改用中性的「他」，或視情況用「對方」「這個人」。請不要使用「TA」這種寫法。`;
+      ? `You are a tarot reader. Here is the reading just given:\nQuestion: "${S.q}"${chatCards?'\nCards: '+chatCards:''}\nReading: ${S.lastInterpText}\n\nAnswer the querent's follow-up based on this reading. Your answer must be complete and not cut off. Respond entirely in English, no markdown symbols, plain text paragraphs only. Do not assume anyone's gender; avoid gendered pronouns — use "they/them" or "this person".\n\n${BG_GUIDE(true)}\n\n${TIMING_GUIDE(true)}`
+      : `你是一位精通塔羅的占卜師。以下是剛才的占卜結果：\n問題：「${S.q}」${chatCards?'\n抽到的牌：'+chatCards:''}\n解讀：${S.lastInterpText}\n\n請根據以上解讀回答問卜者的追問。回答必須完整，不能中途停止。全程用繁體中文，禁止使用 markdown 符號，輸出純文字段落。不要預設任何人的性別，避免使用「她」「妳」等帶性別代名詞，一律改用中性的「他」，或視情況用「對方」「這個人」。請不要使用「TA」這種寫法。\n\n${BG_GUIDE(false)}\n\n${TIMING_GUIDE(false)}`;
     const history=S.chatHistory.slice(0,-1).filter(m=>!m.failed).map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]}));
     const geminiBody={
       systemInstruction:{parts:[{text:context}]},
@@ -3785,7 +3843,7 @@ function svcNoticeText(){
 }
 // 一次性公告（沒看過的人會看到一次，關閉後不再跳；要發新公告換新的 ANNOUNCE_ID 即可）
 // 注意：App 內瀏覽器（LINE/FB）可能每次清除儲存，這類用戶每次開啟仍會視為「第一次」看到一次
-const ANNOUNCE_ID = '2026-12-05-text-brightness';
+const ANNOUNCE_ID = '2026-12-09-timing-bg';
 const ANNOUNCE_EXPIRES = new Date('2027-04-30T00:00:00'); // 到期日：讓第一次來的訪客持續看得到
 // 儲存三層備援：localStorage（跨次）→ sessionStorage（LINE/FB 等 App 內瀏覽器常清 localStorage）
 // → 記憶體（隱私模式下兩者都可能不可用），確保同一次瀏覽絕不重複跳出
@@ -3946,6 +4004,9 @@ function toggleAiInfo(){
 //  更新紀錄 CHANGELOG（新項目加在最上面；中英務必同步）
 // ══════════════════════════════════════════
 const CHANGELOG = [
+  { date:'2026-12-09',
+    zh:['問「什麼時候、多久」時，AI 會看花色、數字和牌的快慢估一個時間範圍，追問時間點也會用','AI 解牌會參考牌面背景顏色（黃、藍、灰、黑）當輔助線索'],
+    en:['Ask when or how long and the AI estimates a time range from suits, numbers and card pace, in follow-ups too','The AI now uses card background colours (yellow, blue, grey, black) as a supporting clue'] },
   { date:'2026-12-05',
     zh:['設定多了「文字亮度」：標準／亮／最亮，字太暗可以調亮，選了會記住','更新公告跳出來一次就不會再跳（沒按關閉也一樣）'],
     en:['New "Text brightness" in Settings: Normal / Bright / Brightest, remembered next time','The update notice now shows only once, even if you don\'t close it'] },
