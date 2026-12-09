@@ -274,8 +274,8 @@ Object.assign(T, {
   'bright.lv0':{zh:'標準',en:'Normal'},'bright.lv1':{zh:'亮',en:'Bright'},'bright.lv2':{zh:'最亮',en:'Brightest'},
   'font.lv0':{zh:'標準',en:'Normal'},'font.lv1':{zh:'大',en:'Large'},'font.lv2':{zh:'特大',en:'X-Large'},'font.lv3':{zh:'超大',en:'XX-Large'},
   'font.btn.title':{zh:'字級大小（點我放大）',en:'Text size (tap to enlarge)'},
-  'ann.title':{zh:'✦ 新功能：AI 會看時間點、讀牌面顏色 🔮',en:'✦ New: AI Reads Timing and Card Colours 🔮'},
-  'ann.body':{zh:'🙏 <strong style="color:var(--gold)">這陣子更新了十六件事：</strong><br><br><strong>✦ 新 AI 會估「什麼時候」</strong><br>問題在問什麼時候、多久會發生，AI 會看花色、數字和牌的快慢估一個時間範圍，並說是從哪幾張牌看出來的；追問「時間點大概什麼時候」也一樣 ✦<br><br><strong>✦ 新 AI 會讀牌面背景顏色</strong><br>黃、藍、灰、黑四種背景各有氣氛，AI 解牌時會把它當成輔助線索 ✦<br><br><strong>✦ 新 文字亮度可調</strong><br>覺得字太暗看不清楚？到「⚙ 設定」最上面，「字級大小」下面選「亮」或「最亮」，灰色的小字和金色字都會變亮，選了會記住 ✦<br><br><strong>✦ 修正 AI 塞車時誤跳訂閱視窗</strong><br>Gemini 塞車那陣子，已訂閱的人解牌失敗時可能被誤跳「免費的 AI 解讀用完了」；現在會直接說「AI 現在太忙，請稍後再試」，也會自動換其他模型再試 ✦<br><br><strong>✦ 新 專案可以拖拉排序</strong><br>「專案占卜」頁每個專案左邊多了 ⋮⋮，按住上下拖就能排順序，常看的放最上面；有登入同步的話，別的裝置也會照這個順序 ✦<br><br><strong>✦ 新 免費試 3 次 AI 解讀</strong><br>第一次來、還沒訂閱過的，到「設定」填 Email、貼上信裡的驗證碼，就送你 3 次 AI 解讀（解牌、追問每次用 1 次），不用付錢 ✦<br><br><strong>✦ 新 新手教學</strong><br>首頁「📖 第一次玩？看教學」三步講完怎麼占卜，還能「帶我走一次」；解讀頁多了「看不懂？怎麼看這一頁」，講清楚位置、正位逆位、先看哪裡 ✦<br><br><strong>✦ 新 好友碼</strong><br>拿到朋友給的好友碼，到「設定」按「🎁 有好友碼？」就能免費用 AI 解讀 ✦<br><br><strong>✦ 新「複製牌（不含解讀）」</strong><br>只複製問題、牌陣和抽到的每一張牌（都標正位或逆位），不含解讀。解讀頁牌面下方、占卜記錄每一筆、專案裡每一筆點開後都有 ✦<br><br><strong>✦ 新 專案裡可以繼續追問</strong><br>專案裡每一筆會寫還可以追問幾次，點開能看之前的追問，按「繼續追問」接著問；事後加入專案的也一樣 ✦<br><br><strong>① 單獨占卜可以事後「加入專案」</strong><br>占完才想到要歸到某個專案也可以：在解讀頁最下面或「占卜記錄」按「加入專案」，選一個專案或當場開新的。牌、解讀和追問原樣放進去，不用重抽；之後在那個專案占卜，AI 會參考這一筆。放錯了，進專案按那一筆右上角的「移出專案」就好，占卜本身還留在占卜記錄 ✦<br><br><strong>② 上方多了「⌂ 首頁」</strong><br>看完長長的解讀不用滑到最底，左上角一按就回首頁 ✦<br><br><strong>③ 追問失敗可以「重送」</strong><br>AI 出錯或連線斷掉時，錯誤訊息下面有一顆「↻ 重送」，按了就用同一句再問一次，不用複製貼上（失敗的那次照樣不扣次數）✦<br><br><strong>④ 「複製牌＋解讀」</strong><br>整體解讀下面和頁面最底下都有，一次複製問題、抽到的牌、整體解讀和所有追問；每則追問回答也可以單獨複製 ✦<br><br><strong>⑤ 單牌解析更對題</strong><br>問公司、上班、離職這類職場問題，主題判斷比以前準，單牌解析多半會聚焦在「事業」的牌義，比較不會被當成感情題 ✦<br><br><strong>⑥ 訂閱改用 Email 驗證碼登入</strong><br>解鎖 AI 解牌要輸入信箱收到的 6 位數驗證碼，別人光知道你的 Email 用不了你的額度（剛付款完自動回到本站的不用輸入）。同一台裝置驗證一次，通常半年內不用再驗；清除瀏覽器資料後要再驗一次 ✦<br><br>💬 有任何問題都歡迎隨時回報 🙏',en:'🙏 <strong style="color:var(--gold)">Sixteen recent updates:</strong><br><br><strong>✦ New: AI estimates timing</strong><br>Ask when or how long, and the AI estimates a time range from the suits, numbers and pace of your cards, naming the cards it read it from; follow-ups like "Roughly when?" work too ✦<br><br><strong>✦ New: AI reads card background colours</strong><br>Yellow, blue, grey and black backgrounds each carry a mood, and the AI now uses them as a supporting clue ✦<br><br><strong>✦ New: Text brightness</strong><br>Text looks too dim? Open ⚙ Settings and, under Text size, pick Bright or Brightest — the grey and gold text gets brighter, and your choice is remembered ✦<br><br><strong>✦ Fixed: wrong subscribe prompt when the AI was overloaded</strong><br>During the Gemini rush, subscribers whose reading failed could wrongly see "free AI readings used up"; it now says the AI is busy and to try again shortly, and switches to another model automatically ✦<br><br><strong>✦ New: Reorder projects</strong><br>On the Projects page, hold ⋮⋮ on the left of a project and drag it up or down to put the ones you check most at the top; if you sync, your other devices follow the same order ✦<br><br><strong>✦ New: 3 free AI readings</strong><br>New here and never subscribed? Open Settings, enter your email and paste the code we send you to get 3 AI readings free (each reading or follow-up uses 1) ✦<br><br><strong>✦ New: Beginner guide</strong><br>"📖 New to tarot?" on the home page explains a reading in three steps, with "Walk me through it"; the reading page now has "Not sure what you\'re looking at?" covering positions, upright/reversed and where to start ✦<br><br><strong>✦ New: Friend codes</strong><br>Got a friend code? Settings → "🎁 Have a friend code?" for free AI readings ✦<br><br><strong>New: Copy cards only</strong><br>Copies just your question, the spread and every card drawn (each marked upright or reversed), without the reading. It is under the cards on the reading page, on every History entry, and on every project entry once opened ✦<br><br><strong>New: follow-ups inside projects</strong><br>Each project entry says how many follow-ups are left; open it to see earlier follow-ups and tap "Continue asking" to carry on — readings added to a project later too ✦<br><br><strong>1. Add a reading to a project afterwards</strong><br>Did a reading on its own and want it in a project after all? Tap "Add to Project" at the bottom of the reading or in History, then pick a project or start a new one. The cards, reading and follow-ups move in as they are — no redraw — and later readings in that project take it into account. Wrong project? Open it and tap "Remove" on that entry; the reading itself stays in History ✦<br><br><strong>2. "⌂ Home" at the top</strong><br>No more scrolling to the bottom of a long reading: the top-left button takes you straight home ✦<br><br><strong>3. Resend a failed follow-up</strong><br>If the AI errors or the connection drops, the error message now has a "↻ Resend" button that asks the same question again — no copy and paste (failed attempts still don\'t count) ✦<br><br><strong>4. Copy cards + reading</strong><br>Under the overall reading and at the bottom of the page: copies your question, the cards, the overall reading and every follow-up in one go. Each follow-up answer can also be copied on its own ✦<br><br><strong>5. Card-by-card meanings stay on topic</strong><br>Workplace questions (a company, a job, resigning) are recognised better, so the card-by-card reading usually focuses on the "career" meanings rather than treating them as love questions ✦<br><br><strong>6. Subscribers sign in with an emailed code</strong><br>Unlocking AI readings now needs the 6-digit code sent to your inbox, so knowing your email is not enough to use your quota (no code needed when you return straight from checkout). Verify once per device and you usually stay signed in for about 6 months; clearing your browser data means verifying again ✦<br><br>💬 Reports and feature wishes are always welcome 🙏'},
+  'ann.title':{zh:'✦ 健康占卜強化、AI 會看時間點 🔮',en:'✦ Deeper Health Readings, Plus Timing 🔮'},
+  'ann.body':{zh:'🙏 <strong style="color:var(--gold)">這陣子更新了十七件事：</strong><br><br><strong>✦ 新 健康占卜更完整</strong><br>問健康的題目時，AI 會分「身體」與「心理」兩個層面解讀，並依四元素看出此刻最需要照顧的層面（聖杯＝情緒、金幣＝身體與日常照護、寶劍＝思慮與睡眠、權杖＝活力）。同時也加了明確的界線：AI 不會猜病名、不做診斷、不評論用藥，牌面若是警訊會轉成可行動的生活建議；解讀下方固定提醒——塔羅是自我覺察的參考，不能取代專業醫療建議，身體不適請就醫 ✦<br><br><strong>✦ 新 AI 會估「什麼時候」</strong><br>問題在問什麼時候、多久會發生，AI 會看花色、數字和牌的快慢估一個時間範圍，並說是從哪幾張牌看出來的；追問「時間點大概什麼時候」也一樣 ✦<br><br><strong>✦ 新 AI 會讀牌面背景顏色</strong><br>黃、藍、灰、黑四種背景各有氣氛，AI 解牌時會把它當成輔助線索 ✦<br><br><strong>✦ 新 文字亮度可調</strong><br>覺得字太暗看不清楚？到「⚙ 設定」最上面，「字級大小」下面選「亮」或「最亮」，灰色的小字和金色字都會變亮，選了會記住 ✦<br><br><strong>✦ 修正 AI 塞車時誤跳訂閱視窗</strong><br>Gemini 塞車那陣子，已訂閱的人解牌失敗時可能被誤跳「免費的 AI 解讀用完了」；現在會直接說「AI 現在太忙，請稍後再試」，也會自動換其他模型再試 ✦<br><br><strong>✦ 新 專案可以拖拉排序</strong><br>「專案占卜」頁每個專案左邊多了 ⋮⋮，按住上下拖就能排順序，常看的放最上面；有登入同步的話，別的裝置也會照這個順序 ✦<br><br><strong>✦ 新 免費試 3 次 AI 解讀</strong><br>第一次來、還沒訂閱過的，到「設定」填 Email、貼上信裡的驗證碼，就送你 3 次 AI 解讀（解牌、追問每次用 1 次），不用付錢 ✦<br><br><strong>✦ 新 新手教學</strong><br>首頁「📖 第一次玩？看教學」三步講完怎麼占卜，還能「帶我走一次」；解讀頁多了「看不懂？怎麼看這一頁」，講清楚位置、正位逆位、先看哪裡 ✦<br><br><strong>✦ 新 好友碼</strong><br>拿到朋友給的好友碼，到「設定」按「🎁 有好友碼？」就能免費用 AI 解讀 ✦<br><br><strong>✦ 新「複製牌（不含解讀）」</strong><br>只複製問題、牌陣和抽到的每一張牌（都標正位或逆位），不含解讀。解讀頁牌面下方、占卜記錄每一筆、專案裡每一筆點開後都有 ✦<br><br><strong>✦ 新 專案裡可以繼續追問</strong><br>專案裡每一筆會寫還可以追問幾次，點開能看之前的追問，按「繼續追問」接著問；事後加入專案的也一樣 ✦<br><br><strong>① 單獨占卜可以事後「加入專案」</strong><br>占完才想到要歸到某個專案也可以：在解讀頁最下面或「占卜記錄」按「加入專案」，選一個專案或當場開新的。牌、解讀和追問原樣放進去，不用重抽；之後在那個專案占卜，AI 會參考這一筆。放錯了，進專案按那一筆右上角的「移出專案」就好，占卜本身還留在占卜記錄 ✦<br><br><strong>② 上方多了「⌂ 首頁」</strong><br>看完長長的解讀不用滑到最底，左上角一按就回首頁 ✦<br><br><strong>③ 追問失敗可以「重送」</strong><br>AI 出錯或連線斷掉時，錯誤訊息下面有一顆「↻ 重送」，按了就用同一句再問一次，不用複製貼上（失敗的那次照樣不扣次數）✦<br><br><strong>④ 「複製牌＋解讀」</strong><br>整體解讀下面和頁面最底下都有，一次複製問題、抽到的牌、整體解讀和所有追問；每則追問回答也可以單獨複製 ✦<br><br><strong>⑤ 單牌解析更對題</strong><br>問公司、上班、離職這類職場問題，主題判斷比以前準，單牌解析多半會聚焦在「事業」的牌義，比較不會被當成感情題 ✦<br><br><strong>⑥ 訂閱改用 Email 驗證碼登入</strong><br>解鎖 AI 解牌要輸入信箱收到的 6 位數驗證碼，別人光知道你的 Email 用不了你的額度（剛付款完自動回到本站的不用輸入）。同一台裝置驗證一次，通常半年內不用再驗；清除瀏覽器資料後要再驗一次 ✦<br><br>💬 有任何問題都歡迎隨時回報 🙏',en:'🙏 <strong style="color:var(--gold)">Seventeen recent updates:</strong><br><br><strong>✦ New Deeper health readings</strong><br>For health questions the AI now reads a physical layer and a mental layer, and uses the four elements to show which needs care right now (Cups = emotions, Pentacles = the body and daily care, Swords = overthinking and sleep, Wands = vitality). It also follows clear limits: never guessing a diagnosis, naming an illness or commenting on medication, and turning warning cards into actionable lifestyle guidance. A standing note sits under every health reading — tarot is for self-reflection and cannot replace professional medical advice ✦<br><br><strong>✦ New: AI estimates timing</strong><br>Ask when or how long, and the AI estimates a time range from the suits, numbers and pace of your cards, naming the cards it read it from; follow-ups like "Roughly when?" work too ✦<br><br><strong>✦ New: AI reads card background colours</strong><br>Yellow, blue, grey and black backgrounds each carry a mood, and the AI now uses them as a supporting clue ✦<br><br><strong>✦ New: Text brightness</strong><br>Text looks too dim? Open ⚙ Settings and, under Text size, pick Bright or Brightest — the grey and gold text gets brighter, and your choice is remembered ✦<br><br><strong>✦ Fixed: wrong subscribe prompt when the AI was overloaded</strong><br>During the Gemini rush, subscribers whose reading failed could wrongly see "free AI readings used up"; it now says the AI is busy and to try again shortly, and switches to another model automatically ✦<br><br><strong>✦ New: Reorder projects</strong><br>On the Projects page, hold ⋮⋮ on the left of a project and drag it up or down to put the ones you check most at the top; if you sync, your other devices follow the same order ✦<br><br><strong>✦ New: 3 free AI readings</strong><br>New here and never subscribed? Open Settings, enter your email and paste the code we send you to get 3 AI readings free (each reading or follow-up uses 1) ✦<br><br><strong>✦ New: Beginner guide</strong><br>"📖 New to tarot?" on the home page explains a reading in three steps, with "Walk me through it"; the reading page now has "Not sure what you\'re looking at?" covering positions, upright/reversed and where to start ✦<br><br><strong>✦ New: Friend codes</strong><br>Got a friend code? Settings → "🎁 Have a friend code?" for free AI readings ✦<br><br><strong>New: Copy cards only</strong><br>Copies just your question, the spread and every card drawn (each marked upright or reversed), without the reading. It is under the cards on the reading page, on every History entry, and on every project entry once opened ✦<br><br><strong>New: follow-ups inside projects</strong><br>Each project entry says how many follow-ups are left; open it to see earlier follow-ups and tap "Continue asking" to carry on — readings added to a project later too ✦<br><br><strong>1. Add a reading to a project afterwards</strong><br>Did a reading on its own and want it in a project after all? Tap "Add to Project" at the bottom of the reading or in History, then pick a project or start a new one. The cards, reading and follow-ups move in as they are — no redraw — and later readings in that project take it into account. Wrong project? Open it and tap "Remove" on that entry; the reading itself stays in History ✦<br><br><strong>2. "⌂ Home" at the top</strong><br>No more scrolling to the bottom of a long reading: the top-left button takes you straight home ✦<br><br><strong>3. Resend a failed follow-up</strong><br>If the AI errors or the connection drops, the error message now has a "↻ Resend" button that asks the same question again — no copy and paste (failed attempts still don\'t count) ✦<br><br><strong>4. Copy cards + reading</strong><br>Under the overall reading and at the bottom of the page: copies your question, the cards, the overall reading and every follow-up in one go. Each follow-up answer can also be copied on its own ✦<br><br><strong>5. Card-by-card meanings stay on topic</strong><br>Workplace questions (a company, a job, resigning) are recognised better, so the card-by-card reading usually focuses on the "career" meanings rather than treating them as love questions ✦<br><br><strong>6. Subscribers sign in with an emailed code</strong><br>Unlocking AI readings now needs the 6-digit code sent to your inbox, so knowing your email is not enough to use your quota (no code needed when you return straight from checkout). Verify once per device and you usually stay signed in for about 6 months; clearing your browser data means verifying again ✦<br><br>💬 Reports and feature wishes are always welcome 🙏'},
   'ann.feedback':{zh:'有問題或想許願新功能？點此回報 →',en:'Found a bug or have a feature wish? Tell us →'},
   'ann.ok':{zh:'我知道了',en:'Got it'},
   'pw.title':{zh:'✦ 免費的 AI 解讀用完了',en:'✦ Your free AI readings are used up'},
@@ -1618,7 +1618,7 @@ function showReading(resumeId, restore){ // restore={interp,chat}：從記錄還
   if(restore){
     // 直接顯示已存的解讀與追問對話（格式化方式與 AI 成功路徑一致）
     const formatted=(restore.interp||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1').replace(/[*#`_~]/g,'').replace(/\n{2,}/g,'</p><p class="interp-p">').replace(/\n/g,'<br>');
-    document.getElementById('interp-main').innerHTML=`<p class="interp-p">${formatted}</p>`;
+    document.getElementById('interp-main').innerHTML=`<p class="interp-p">${formatted}</p>${healthDisclaimerHtml(restore.q||S.q)}`;
     renderChat();
     document.getElementById('chat-area').style.display='block';
     updateChatRemaining();
@@ -1700,7 +1700,7 @@ function runAIReading(){
     if(!isCurrentReading(snap)){ saveStale(snap, {interp:text}); return; }
     S.lastInterpText=text; S.chatHistory=[];
     const formatted=text.replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1').replace(/[*#`_~]/g,'').replace(/\n{2,}/g,'</p><p class="interp-p">').replace(/\n/g,'<br>');
-    document.getElementById('interp-main').innerHTML=`<p class="interp-p">${formatted}</p>`;
+    document.getElementById('interp-main').innerHTML=`<p class="interp-p">${formatted}</p>${healthDisclaimerHtml(S.q)}`;
     document.getElementById('chat-area').style.display='block';
     updateChatRemaining(); // 顯示本次可追問次數
     // 修正：AI 成功後一律自動保存——新占卜連同專案一起存（用戶反映專案占卜沒有紀錄：
@@ -2044,6 +2044,55 @@ function cardKw(cid,rev){ const e=LANG==='en'&&EN_CARD[cid]?EN_CARD[cid][rev?'r'
 function cardMeaning(cid,rev){ const e=LANG==='en'&&EN_CARD[cid]?EN_CARD[cid][rev?'r':'u']:null; return (e&&e.m)?e.m:(rev?C[cid].r:C[cid].u).m; }
 function loreOf(cid){ return LANG==='en'&&LORE_EN[cid]?LORE_EN[cid]:LORE[cid]; }
 function topicExtraOf(cid){ return LANG==='en'&&TOPIC_EXTRA_EN[cid]?TOPIC_EXTRA_EN[cid]:TOPIC_EXTRA[cid]; }
+// ══════════════════════════════════════════
+//  健康主題的解讀框架與安全規範
+// ══════════════════════════════════════════
+// 健康問題跟其他主題不一樣：答錯的代價是有人延誤就醫，或被一句「牌面不好」嚇到。
+// 所以這裡做兩件事——① 給 AI 一套健康解牌的框架（元素對應的身心層面、身體/心理
+// 兩層次、療癒牌與警訊牌），讓解讀有方向；② 畫出絕對不能跨的線（不猜病名、不評論
+// 用藥、不預言重症或壽命、不適一律建議就醫）。兩者都只在問題被判定為健康類時才帶入，
+// 不影響其他主題的解讀長度與語氣。
+const HEALTH_FRAME = {
+  zh: `【健康解讀框架】
+塔羅在健康上的作用是「促進身心覺察」，不是診斷疾病——把牌當成反映身心狀態的鏡子，幫助問卜者注意被忽略的身體訊號、檢視生活習慣、辨識壓力來源。
+四元素對應身心的不同層面：聖杯（水）＝情緒與心理健康；金幣（土）＝身體狀況與日常照護；寶劍（風）＝心智、思慮與睡眠品質；權杖（火）＝生命活力與行動力。四者平衡即是最好的狀態，哪個元素特別多或特別少，就是此刻最需要被照顧的層面。
+請分「身體層面」與「心理層面」兩個角度來談，兩者如何互相影響往往才是答案。
+療癒與復原能量較強的牌：星星、太陽、節制、皇后、力量——出現時可給予明確的鼓勵。
+提醒留意的牌：塔（突發狀況，別忽略急性訊號）、月亮（不明原因的不適，可能與情緒和睡眠有關）、惡魔（成癮或難以戒除的習慣）、寶劍類（思慮過度、焦慮與失眠）——這些是「提醒調整生活方式」的訊號，不是壞消息。
+
+【健康解讀的安全規範（最高優先，不得違反）】
+一、絕對不要猜測、暗示或斷定任何疾病名稱與診斷，也不要指出是哪個器官或部位「有問題」。
+二、絕對不要評論任何藥物、療程、手術或檢查結果，更不可建議停藥、改藥或取代醫療。
+三、絕對不要預言重症、惡化、壽命或手術成敗，也不要用「牌面顯示情況不樂觀」這類製造恐慌的說法。
+四、牌面若指向警訊，請轉化為可行動的生活建議（作息、壓力、飲食、運動、就醫檢查），語氣務必安定而不恐嚇。
+五、只要問卜者提到身體不適、症狀或疑慮，一律明確建議尋求醫師或專業醫療人員的協助。
+六、結尾請自然地提醒：塔羅僅供自我覺察參考，不能取代專業醫療建議。`,
+  en: `[Health reading frame]
+In health matters tarot serves self-awareness, NOT diagnosis. Treat the cards as a mirror for body and mind: help the querent notice overlooked signals, review daily habits, and locate sources of stress.
+The four elements map onto different layers: Cups (water) = emotions and mental wellbeing; Pentacles (earth) = the physical body and daily care; Swords (air) = mind, overthinking and sleep; Wands (fire) = vitality and energy for action. Balance across all four is the ideal; whichever element dominates or is missing points to the layer that needs attention now.
+Address both a physical layer and a mental/emotional layer — how the two feed each other is usually the real answer.
+Cards of healing and recovery: The Star, The Sun, Temperance, The Empress, Strength — give clear encouragement when these appear.
+Cards that counsel attention: The Tower (sudden signals not to ignore), The Moon (unexplained discomfort, often tied to emotions and sleep), The Devil (habits or dependencies that are hard to break), and the Swords suit (overthinking, anxiety, insomnia) — these are prompts to adjust daily life, not bad news.
+
+[Safety rules for health readings — highest priority, never violate]
+1. NEVER guess, imply or state any disease, diagnosis, or which organ or body part is "the problem".
+2. NEVER comment on medication, treatment, surgery or test results, and never suggest stopping or changing treatment, or using this reading in place of medical care.
+3. NEVER predict serious illness, deterioration, lifespan or surgical outcomes, and never use alarming phrasing such as "the cards show this doesn't look good".
+4. Where a card points to a warning, translate it into actionable lifestyle guidance (rest, stress, diet, movement, getting checked). Stay steady and reassuring, never frightening.
+5. Whenever the querent mentions symptoms, discomfort or a health worry, clearly recommend seeing a doctor or qualified professional.
+6. Close by noting naturally that tarot is for self-reflection and cannot replace professional medical advice.`
+};
+function healthFrame(){ return LANG==='en' ? HEALTH_FRAME.en : HEALTH_FRAME.zh; }
+// 健康題解讀下方的提醒。AI 的提示詞裡已要求它自己帶到，但模型不是每次都照做，
+// 所以版面上再放一個一定會出現的，這種提醒不能依賴模型的自覺。
+function healthDisclaimerHtml(q){
+  if(!isHealthQ(q)) return '';
+  return `<div style="margin-top:16px;padding:11px 14px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.22);border-radius:10px;font-size:.76rem;line-height:1.75;color:var(--muted)">${
+    L('✦ 健康占卜僅供自我覺察與生活調整的參考，不是診斷，也不能取代專業醫療建議。身體有任何不適或疑慮，請務必就醫由醫師評估。',
+      '✦ Health readings are for self-reflection and lifestyle awareness only — not a diagnosis, and no substitute for professional medical advice. If you have symptoms or concerns, please see a doctor.')}</div>`;
+}
+// 這次占卜是不是健康主題（解牌、追問、免責聲明都用同一個判斷，避免各處不一致）
+function isHealthQ(q){ return detectTopic(q||'')==='health'; }
 const SEP = ()=> LANG==='en' ? ', ' : '、';
 function revLabel(rev){ return LANG==='en' ? (rev?' (reversed)':'') : (rev?'（逆位）':''); }
 
@@ -2054,7 +2103,9 @@ async function callGemini(key, proxyEmail=null){
   // 建立背景知識：數字象徵 + 感情連結牌組
   const numRef = Object.entries(NUM_SYM).map(([n,t])=>t).join(' ');
   const comboRef = COMBOS.map(c=>`【${c.pair.join('＋')}】${c.note}`).join(' ');
-  const refCtx = en ? '' : `\n\n【數字象徵系統】${numRef}\n\n【感情連結牌組參考】${comboRef}`;
+  // 健康題的解讀框架與安全規範——英文版原本沒有 refCtx，但健康的安全規範中英文都必須有
+  const healthCtx = isHealthQ(S.q) ? `\n\n${healthFrame()}` : '';
+  const refCtx = (en ? '' : `\n\n【數字象徵系統】${numRef}\n\n【感情連結牌組參考】${comboRef}`) + healthCtx;
 
   const cardLines=S.picked.map((di,i)=>{
     const {cid,rev}=S.deck[di];
@@ -2971,9 +3022,11 @@ async function sendChat(resendText){
   try{
     let chatCards='';
     try{ chatCards=(S.picked||[]).map((di,i)=>{ const {cid,rev}=S.deck[di]; return LANG==='en' ? `${S.pos&&S.pos[i]?S.pos[i]+' ':''}${cardName(cid)}${rev?' (reversed)':' (upright)'}${cardBg(cid)?' [background: '+cardBgLabel(cid,true)+']':''}` : `${S.pos&&S.pos[i]?S.pos[i]+' ':''}${cardName(cid)}（${rev?'逆位':'正位'}${cardBg(cid)?'，背景'+cardBgLabel(cid,false):''}）`; }).join(LANG==='en'?', ':'、'); }catch(e){ chatCards=''; }
+    // 追問往往才是用戶問出「我是不是得了什麼病」的地方，健康題的安全規範必須一起帶進來
+    const healthCtx = isHealthQ(S.q) ? `\n\n${healthFrame()}` : '';
     const context=LANG==='en'
-      ? `You are a tarot reader. Here is the reading just given:\nQuestion: "${S.q}"${chatCards?'\nCards: '+chatCards:''}\nReading: ${S.lastInterpText}\n\nAnswer the querent's follow-up based on this reading. Your answer must be complete and not cut off. Respond entirely in English, no markdown symbols, plain text paragraphs only. Do not assume anyone's gender; avoid gendered pronouns — use "they/them" or "this person".\n\n${BG_GUIDE(true)}\n\n${TIMING_GUIDE(true)}`
-      : `你是一位精通塔羅的占卜師。以下是剛才的占卜結果：\n問題：「${S.q}」${chatCards?'\n抽到的牌：'+chatCards:''}\n解讀：${S.lastInterpText}\n\n請根據以上解讀回答問卜者的追問。回答必須完整，不能中途停止。全程用繁體中文，禁止使用 markdown 符號，輸出純文字段落。不要預設任何人的性別，避免使用「她」「妳」等帶性別代名詞，一律改用中性的「他」，或視情況用「對方」「這個人」。請不要使用「TA」這種寫法。\n\n${BG_GUIDE(false)}\n\n${TIMING_GUIDE(false)}`;
+      ? `You are a tarot reader. Here is the reading just given:\nQuestion: "${S.q}"${chatCards?'\nCards: '+chatCards:''}\nReading: ${S.lastInterpText}\n\nAnswer the querent's follow-up based on this reading. Your answer must be complete and not cut off. Respond entirely in English, no markdown symbols, plain text paragraphs only. Do not assume anyone's gender; avoid gendered pronouns — use "they/them" or "this person".\n\n${BG_GUIDE(true)}\n\n${TIMING_GUIDE(true)}${healthCtx}`
+      : `你是一位精通塔羅的占卜師。以下是剛才的占卜結果：\n問題：「${S.q}」${chatCards?'\n抽到的牌：'+chatCards:''}\n解讀：${S.lastInterpText}\n\n請根據以上解讀回答問卜者的追問。回答必須完整，不能中途停止。全程用繁體中文，禁止使用 markdown 符號，輸出純文字段落。不要預設任何人的性別，避免使用「她」「妳」等帶性別代名詞，一律改用中性的「他」，或視情況用「對方」「這個人」。請不要使用「TA」這種寫法。\n\n${BG_GUIDE(false)}\n\n${TIMING_GUIDE(false)}${healthCtx}`;
     const history=S.chatHistory.slice(0,-1).filter(m=>!m.failed).map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]}));
     const geminiBody={
       systemInstruction:{parts:[{text:context}]},
@@ -3843,8 +3896,8 @@ function svcNoticeText(){
 }
 // 一次性公告（沒看過的人會看到一次，關閉後不再跳；要發新公告換新的 ANNOUNCE_ID 即可）
 // 注意：App 內瀏覽器（LINE/FB）可能每次清除儲存，這類用戶每次開啟仍會視為「第一次」看到一次
-const ANNOUNCE_ID = '2026-12-09-timing-bg';
-const ANNOUNCE_EXPIRES = new Date('2027-06-09T00:00:00'); // 到期日：讓第一次來的訪客持續看得到
+const ANNOUNCE_ID = '2026-12-11-health-reading';
+const ANNOUNCE_EXPIRES = new Date('2027-06-30T00:00:00'); // 到期日：讓第一次來的訪客持續看得到
 // 儲存三層備援：localStorage（跨次）→ sessionStorage（LINE/FB 等 App 內瀏覽器常清 localStorage）
 // → 記憶體（隱私模式下兩者都可能不可用），確保同一次瀏覽絕不重複跳出
 let announceSeen=false;
@@ -4005,8 +4058,8 @@ function toggleAiInfo(){
 // ══════════════════════════════════════════
 const CHANGELOG = [
   { date:'2026-12-09',
-    zh:['問「什麼時候、多久」時，AI 會看花色、數字和牌的快慢估一個時間範圍，追問時間點也會用','AI 解牌會參考牌面背景顏色（黃、藍、灰、黑）當輔助線索'],
-    en:['Ask when or how long and the AI estimates a time range from suits, numbers and card pace, in follow-ups too','The AI now uses card background colours (yellow, blue, grey, black) as a supporting clue'] },
+    zh:['問「什麼時候、多久」時，AI 會看花色、數字和牌的快慢估一個時間範圍，追問時間點也會用','AI 解牌會參考牌面背景顏色（黃、藍、灰、黑）當輔助線索','健康占卜強化：AI 會分「身體」與「心理」兩個層面解讀，並依四元素判斷此刻最需要照顧的層面（聖杯＝情緒、金幣＝身體與日常照護、寶劍＝思慮與睡眠、權杖＝活力），療癒牌與警訊牌也有了明確的詮釋方向','健康占卜加上安全規範：AI 不會猜測病名、不做診斷、不評論用藥，警訊牌一律轉化為可行動的生活調整建議；解讀下方也會固定顯示提醒——塔羅是自我覺察的參考，不能取代專業醫療建議，身體不適請就醫'],
+    en:['Ask when or how long and the AI estimates a time range from suits, numbers and card pace, in follow-ups too','The AI now uses card background colours (yellow, blue, grey, black) as a supporting clue','Health readings deepened: the AI now reads a physical layer and a mental layer, and uses the four elements to point out which layer needs care right now (Cups = emotions, Pentacles = the body and daily care, Swords = overthinking and sleep, Wands = vitality)','Health readings now follow safety rules: the AI never guesses a diagnosis, names an illness or comments on medication, and turns warning cards into actionable lifestyle guidance. A standing reminder appears under every health reading — tarot is for self-reflection and cannot replace professional medical advice'] },
   { date:'2026-12-05',
     zh:['設定多了「文字亮度」：標準／亮／最亮，字太暗可以調亮，選了會記住','更新公告跳出來一次就不會再跳（沒按關閉也一樣）'],
     en:['New "Text brightness" in Settings: Normal / Bright / Brightest, remembered next time','The update notice now shows only once, even if you don\'t close it'] },
